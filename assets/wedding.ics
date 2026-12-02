@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Chetan and Hansika//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:chetan-hansika-wedding-20270119@invitation.local
+DTSTAMP:20261201T000000Z
+DTSTART:20270119T131500Z
+SUMMARY;LANGUAGE=mr:चेतन आणि हंसिका यांच
+ ा विवाह
+LOCATION;LANGUAGE=mr:श्री तुळजा भवानी मात
+ ा परिसर\, खंडवा\, मध्य प्रदेश
+DESCRIPTION;LANGUAGE=mr:विवाह सायंकाळी ६:४५
+  वाजता. स्वरुचिभोज सायंकाळी
+  ७:३० वाजल्यापासून.
+END:VEVENT
+END:VCALENDAR
