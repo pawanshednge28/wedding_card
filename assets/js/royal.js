@@ -218,7 +218,6 @@ photoStage.addEventListener('touchend', event => {
 }, { passive: true });
 photoStage.addEventListener('touchcancel', () => { touch = undefined; });
 const guestGreetings = [...document.querySelectorAll('.guest-greeting')];
-const publicInvitation = 'https://pawanshednge28.github.io/wedding_card/';
 const invitationKey = {"kty":"EC","x":"v2XKcMjchYDPC7OhRdFw-LmDXyVqnw5ldokrvXsyytQ","y":"syW4RAM4P4xXT3fm5tWX-4bKohOCyhpvwLWCvc-Cixg","crv":"P-256"};
 const knownSpellings = new Map([
   ['sarla', 'सरला'], ['shendge', 'शेंडगे'], ['shendge.', 'शेंडगे.'],
@@ -285,18 +284,6 @@ readVerifiedGuest().then(name => {
   guest = name;
   updateGreeting();
 });
-function invitationText() {
-  return message(
-    'चेतन और हंसिका के विवाह का स्नेहपूर्ण निमंत्रण। मंगलवार, १९ जनवरी २०२७, शाम ६:४५ बजे, खंडवा।',
-    'Join Chetan and Hansika for their wedding on Tuesday, 19 January 2027 at 6:45 PM IST in Khandwa.',
-    'चेतन आणि हंसिका यांच्या विवाहाचे सस्नेह निमंत्रण. मंगळवार, १९ जानेवारी २०२७, सायंकाळी ६:४५ वाजता, खंडवा.'
-  );
-}
-get('share').addEventListener('click', () => {
-  const url = 'https://wa.me/?text=' + encodeURIComponent(invitationText() + '\n' + publicInvitation);
-  window.open(url, '_blank', 'noopener');
-});
-
 const languageControls = [...document.querySelectorAll('.language-select')];
 const translations = [];
 for (const element of document.querySelectorAll('[data-en]')) {
