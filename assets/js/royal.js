@@ -233,15 +233,34 @@ function knownGuestSpelling(name) {
 }
 let guest = null;
 
-async function readVerifiedGuest() {
+function decodeBase64Url(value) {
+  const base64 = value.replace(/-/g, '+').replace(/_/g, '/');
+  return Uint8Array.from(atob(base64), char => char.charCodeAt(0));
+}
+function readInvitationParameters() {
   const params = new URLSearchParams(location.search);
-  const name = params.get('guest');
-  const deva = params.get('guestDeva');
-  const proof = params.get('sig') || '';
+  if (!location.hash.startsWith('#i=')) {
+    return { name: params.get('guest'), deva: params.get('guestDeva'),
+      proof: params.get('sig') || '', requestedLanguage: params.get('lang') };
+  }
+  const packed = location.hash.slice(3);
+  const match = /^(hi|mr|en)\.([A-Za-z0-9_-]{1,1400})\.([A-Za-z0-9_-]{86})$/.exec(packed);
+  if (!match) return {};
+  try {
+    const names = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(decodeBase64Url(match[2])));
+    if (!Array.isArray(names) || names.length < 1 || names.length > 2 || names.some(name => typeof name !== 'string')) return {};
+    return { name: names[0], deva: names[1] ?? null, proof: match[3], requestedLanguage: match[1] };
+  } catch {
+    return {};
+  }
+}
+const inviteParameters = readInvitationParameters();
+async function readVerifiedGuest() {
+  const { name, deva, proof } = inviteParameters;
   if (!name || name.length > 120 || (deva !== null && (!deva || deva.length > 120)) ||
       !/^[A-Za-z0-9_-]{86}$/.test(proof) || !crypto.subtle) return null;
   try {
-    const signature = Uint8Array.from(atob(proof.replace(/-/g, '+').replace(/_/g, '/') + '=='), char => char.charCodeAt(0));
+    const signature = decodeBase64Url(proof);
     const key = await crypto.subtle.importKey('jwk', invitationKey, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
     const signedName = deva === null
       ? 'wedding-card-guest:v1:' + name
@@ -316,7 +335,7 @@ function updateLanguage(next) {
 for (const control of languageControls) {
   control.addEventListener('change', () => updateLanguage(control.value));
 }
-const requestedLanguage = new URLSearchParams(location.search).get('lang');
+const { requestedLanguage } = inviteParameters;
 updateLanguage(['hi', 'mr', 'en'].includes(requestedLanguage) ? requestedLanguage : 'hi');
 
 const progress = get('reading-progress');
