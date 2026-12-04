@@ -91,7 +91,8 @@ header{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-c
 }
 
 .portraits .royal-frame { border-radius: 14px 14px 3px 3px; }
-.portraits .royal-frame img { aspect-ratio: auto; height: auto; object-fit: contain; object-position: center top; }
+.portraits article { align-self: start; }
+.portraits .royal-frame img { aspect-ratio: 3 / 4; height: auto; object-fit: cover; object-position: center top; }
 
 .family-stack { display: grid; gap: .8rem; min-width: 0; }
 
