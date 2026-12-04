@@ -199,24 +199,6 @@ html:is([lang="hi"], [lang="mr"]) :is(.monogram, .hero h1) i { margin-inline-end
   box-shadow: 0 0 12px #ffc96a;
   transform-origin: center bottom;
 }
-.guest-link {
-  width: min(100%, 470px);
-  padding: .65rem;
-  border: 1px solid #ac7d57;
-  text-align: left;
-}
-.guest-link summary { cursor: pointer; }
-.guest-link form { margin-top: .65rem; }
-.guest-link-controls { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
-.guest-link input {
-  min-width: 0;
-  flex: 1 1 12rem;
-  padding: .45rem .6rem;
-  border: 1px solid var(--line);
-  background: var(--paper);
-  color: var(--ink);
-  font: inherit;
-}
 @media (max-width: 420px) {
   .journey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

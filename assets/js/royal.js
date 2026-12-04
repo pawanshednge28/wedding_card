@@ -217,15 +217,36 @@ photoStage.addEventListener('touchend', event => {
   touch = undefined;
 }, { passive: true });
 photoStage.addEventListener('touchcancel', () => { touch = undefined; });
-const normalizeGuest = (value) => Array.from((value || '').replace(/\s+/g, ' ').trim()).slice(0, 60).join('');
-const guest = normalizeGuest(new URLSearchParams(location.search).get('guest'));
 const guestGreetings = [...document.querySelectorAll('.guest-greeting')];
 const publicInvitation = 'https://pawanshednge28.github.io/wedding_card/';
-function inviteUrl(name) {
-  const url = new URL(publicInvitation);
-  if (name) url.searchParams.set('guest', name);
-  return url.href;
+const invitationKey = {"kty":"EC","x":"v2XKcMjchYDPC7OhRdFw-LmDXyVqnw5ldokrvXsyytQ","y":"syW4RAM4P4xXT3fm5tWX-4bKohOCyhpvwLWCvc-Cixg","crv":"P-256"};
+let guest = '';
+
+async function readVerifiedGuest() {
+  const params = new URLSearchParams(location.search);
+  const name = params.get('guest');
+  const proof = params.get('sig') || '';
+  if (!name || name.length > 120 || !/^[A-Za-z0-9_-]{86}$/.test(proof) || !crypto.subtle) return '';
+  try {
+    const signature = Uint8Array.from(atob(proof.replace(/-/g, '+').replace(/_/g, '/') + '=='), char => char.charCodeAt(0));
+    const key = await crypto.subtle.importKey('jwk', invitationKey, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+    const payload = new TextEncoder().encode('wedding-card-guest:v1:' + name);
+    return await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, signature, payload) ? name : '';
+  } catch {
+    return '';
+  }
 }
+function updateGreeting() {
+  for (const greeting of guestGreetings) {
+    greeting.hidden = !guest;
+    greeting.querySelector('.guest-name').textContent = guest
+      ? message('प्रिय ' + guest + ' जी एवं परिवार,', 'Dear ' + guest + ' and family,', 'प्रिय ' + guest + ' आणि परिवार,') : '';
+  }
+}
+readVerifiedGuest().then(name => {
+  guest = name;
+  updateGreeting();
+});
 function invitationText() {
   return message(
     'चेतन और हंसिका के विवाह का स्नेहपूर्ण निमंत्रण। मंगलवार, १९ जनवरी २०२७, शाम ६:४५ बजे, खंडवा।',
@@ -233,30 +254,9 @@ function invitationText() {
     'चेतन आणि हंसिका यांच्या विवाहाचे सस्नेह निमंत्रण. मंगळवार, १९ जानेवारी २०२७, सायंकाळी ६:४५ वाजता, खंडवा.'
   );
 }
-const whatsAppShare = (name) => 'https://wa.me/?text=' + encodeURIComponent(invitationText() + '\n' + inviteUrl(name));
-get('share').addEventListener('click', () => window.open(whatsAppShare(guest), '_blank', 'noopener'));
-get('guest-link-form').addEventListener('submit', (event) => {
-  event.preventDefault();
-  const input = get('guest-input');
-  const name = normalizeGuest(input.value);
-  if (!name) {
-    input.focus();
-    return;
-  }
-  get('guest-url').value = inviteUrl(name);
-  get('share-guest').href = whatsAppShare(name);
-  get('guest-result').hidden = false;
-});
-get('guest-input').addEventListener('input', () => { get('guest-result').hidden = true; });
-get('copy-guest').addEventListener('click', async () => {
-  const url = get('guest-url');
-  try {
-    await navigator.clipboard.writeText(url.value);
-    report(message('लिंक कॉपी हो गया।', 'Link copied.', 'लिंक कॉपी झाली.'));
-  } catch {
-    url.select();
-    report(message('चुने हुए लिंक को कॉपी करें।', 'Copy the selected link.', 'निवडलेली लिंक कॉपी करा.'));
-  }
+get('share').addEventListener('click', () => {
+  const url = 'https://wa.me/?text=' + encodeURIComponent(invitationText() + '\n' + publicInvitation);
+  window.open(url, '_blank', 'noopener');
 });
 
 const languageControls = [...document.querySelectorAll('.language-select')];
@@ -279,19 +279,12 @@ function updateLanguage(next) {
   document.documentElement.lang = language;
   for (const translate of translations) translate();
   for (const control of languageControls) control.value = language;
-  for (const greeting of guestGreetings) {
-    greeting.hidden = !guest;
-    greeting.querySelector('.guest-name').textContent = guest
-      ? message('प्रिय ' + guest + ' जी एवं परिवार,', 'Dear ' + guest + ' and family,', 'प्रिय ' + guest + ' आणि परिवार,') : '';
-  }
+  updateGreeting();
   wishes.href = 'https://wa.me/918103356789?text=' + encodeURIComponent(message(
     'चेतन और हंसिका को विवाह की हार्दिक शुभकामनाएँ!',
     'Warm wedding wishes to Chetan and Hansika!',
     'चेतन आणि हंसिकाला विवाहाच्या हार्दिक शुभेच्छा!'
   ));
-  if (!get('guest-result').hidden) {
-    get('share-guest').href = whatsAppShare(normalizeGuest(get('guest-input').value));
-  }
   status.textContent = '';
   tick();
   syncMusic();
