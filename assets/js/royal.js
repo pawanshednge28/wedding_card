@@ -36,10 +36,13 @@ function shower() {
 
 const music = get('music');
 const musicToggle = get('music-toggle');
+const galleryMusic = get('gallery-music');
 const mute = get('mute');
 function syncMusic() {
   musicToggle.setAttribute('aria-pressed', String(!music.paused));
   musicToggle.setAttribute('aria-label', music.paused ? message('विवाह संगीत चलाएँ', 'Play wedding music', 'विवाह संगीत सुरू करा') : message('विवाह संगीत रोकें', 'Pause wedding music', 'विवाह संगीत थांबवा'));
+  galleryMusic.setAttribute('aria-pressed', String(!music.paused));
+  galleryMusic.setAttribute('aria-label', musicToggle.getAttribute('aria-label'));
   mute.hidden = music.paused;
 }
 function playMusic() {
@@ -47,7 +50,9 @@ function playMusic() {
     if (error.name !== 'AbortError') report(message('संगीत शुरू नहीं हुआ। फिर से संगीत का बटन दबाएँ।', 'Music could not start. Tap the music button to try again.', 'संगीत सुरू झाले नाही. संगीताचे बटण पुन्हा दाबा.'));
   });
 }
-musicToggle.addEventListener('click', () => music.paused ? playMusic() : music.pause());
+for (const button of [musicToggle, galleryMusic]) {
+  button.addEventListener('click', () => music.paused ? playMusic() : music.pause());
+}
 music.addEventListener('playing', syncMusic);
 music.addEventListener('pause', syncMusic);
 mute.addEventListener('click', () => {
@@ -121,6 +126,8 @@ if (motion.matches && 'IntersectionObserver' in window) {
 const photos = [...document.querySelectorAll('.gallery-photo')];
 const viewer = get('lightbox');
 const largePhoto = get('large-photo');
+const photoStage = get('lightbox-stage');
+let photoAnimation;
 const slides = get('slides');
 let current = 0;
 let slideshow;
@@ -131,18 +138,29 @@ function display(index) {
   largePhoto.src = photo.href;
   largePhoto.alt = photo.querySelector('img').alt;
   get('photo-count').textContent = formatNumber(current + 1) + ' / ' + formatNumber(photos.length);
-  if (motion.matches && largePhoto.animate) largePhoto.animate([{opacity:.45},{opacity:1}], {duration:280});
+  get('large-caption').textContent = photo.querySelector('figcaption').textContent;
+  animatePhoto();
 }
+function animatePhoto() {
+  photoAnimation?.cancel();
+  if (!viewer.open || !motion.matches || !largePhoto.animate) return;
+  photoAnimation = largePhoto.animate([
+    { opacity: .45, transform: 'scale(1)', offset: 0 },
+    { opacity: 1, transform: 'scale(1)', offset: .08 },
+    { opacity: 1, transform: 'scale(1.055)', offset: 1 },
+  ], { duration: 6300, easing: 'linear', fill: 'forwards' });
+}
+motion.addEventListener('change', animatePhoto);
 function setSlides(active) {
   clearInterval(slideshow);
-  slideshow = active ? setInterval(() => display(current + 1), 3800) : undefined;
+  slideshow = active ? setInterval(() => display(current + 1), 6300) : undefined;
   slides.textContent = active ? 'Ⅱ' : '▶';
   slides.setAttribute('aria-label', active ? message('स्लाइडशो रोकें', 'Pause slideshow', 'छायाचित्रमाला थांबवा') : message('स्लाइडशो शुरू करें', 'Play slideshow', 'छायाचित्रमाला सुरू करा'));
   slides.setAttribute('aria-pressed', String(active));
 }
 function openPhoto(index, autoplay) {
-  display(index);
   viewer.showModal();
+  display(index);
   setSlides(autoplay);
 }
 for (const [index, photo] of photos.entries()) {
@@ -157,7 +175,11 @@ get('gallery-play').addEventListener('click', () => {
   openPhoto(0, true);
 });
 get('close-photo').addEventListener('click', () => viewer.close());
-viewer.addEventListener('close', () => setSlides(false));
+viewer.addEventListener('close', () => {
+  setSlides(false);
+  photoAnimation?.cancel();
+  touch = undefined;
+});
 slides.addEventListener('click', () => setSlides(!slideshow));
 function advance(direction) {
   setSlides(false);
@@ -169,14 +191,17 @@ viewer.addEventListener('keydown', event => {
   if (event.key === 'ArrowRight') advance(1);
   if (event.key === 'ArrowLeft') advance(-1);
 });
-largePhoto.addEventListener('touchstart', event => { touch = event.changedTouches[0].clientX; }, { passive: true });
-largePhoto.addEventListener('touchend', event => {
+photoStage.addEventListener('touchstart', event => {
+  touch = event.touches.length === 1 ? event.changedTouches[0] : undefined;
+}, { passive: true });
+photoStage.addEventListener('touchend', event => {
   if (touch === undefined) return;
-  const distance = event.changedTouches[0].clientX - touch;
-  if (Math.abs(distance) > 45) advance(distance < 0 ? 1 : -1);
+  const end = event.changedTouches[0];
+  const distance = end.clientX - touch.clientX;
+  if (Math.abs(distance) > 45 && Math.abs(distance) > Math.abs(end.clientY - touch.clientY)) advance(distance < 0 ? 1 : -1);
   touch = undefined;
 }, { passive: true });
-largePhoto.addEventListener('touchcancel', () => { touch = undefined; });
+photoStage.addEventListener('touchcancel', () => { touch = undefined; });
 const normalizeGuest = (value) => Array.from((value || '').replace(/\s+/g, ' ').trim()).slice(0, 60).join('');
 const guest = normalizeGuest(new URLSearchParams(location.search).get('guest'));
 const guestGreetings = [...document.querySelectorAll('.guest-greeting')];
