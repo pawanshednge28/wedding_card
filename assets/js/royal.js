@@ -297,7 +297,8 @@ function updateLanguage(next) {
 for (const control of languageControls) {
   control.addEventListener('change', () => updateLanguage(control.value));
 }
-updateLanguage('hi');
+const requestedLanguage = new URLSearchParams(location.search).get('lang');
+updateLanguage(['hi', 'mr', 'en'].includes(requestedLanguage) ? requestedLanguage : 'hi');
 
 const progress = get('reading-progress');
 const journey = [...document.querySelectorAll('.journey a')].map(link => ({
