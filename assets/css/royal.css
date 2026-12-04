@@ -96,7 +96,7 @@ header{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-c
 
 .family-stack { display: grid; gap: .8rem; min-width: 0; }
 
-.language-toggle {
+.language-select {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -116,27 +116,6 @@ header{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-c
   right: max(16px, env(safe-area-inset-right));
 }
 .entrance.opening .entrance-language { visibility: hidden; }
-.switch-track {
-  display: inline-block;
-  position: relative;
-  flex: 0 0 27px;
-  width: 27px;
-  height: 15px;
-  border-radius: 99px;
-  background: #a58f83;
-}
-.switch-track::before {
-  content: '';
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: white;
-}
-.language-toggle[aria-checked="true"] .switch-track { background: var(--wine); }
-.language-toggle[aria-checked="true"] .switch-track::before { left: 14px; }
 
 .family-invitation {
   grid-column: 1 / -1;
@@ -150,4 +129,104 @@ header{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-c
   margin: 1rem auto 0;
 }
 
-html[lang="hi"] :is(.monogram, .hero h1) i { margin-inline-end: .2em; }
+html:is([lang="hi"], [lang="mr"]) :is(.monogram, .hero h1) i { margin-inline-end: .2em; }
+
+.language-select { font: inherit; font-size: .82rem; cursor: pointer; }
+.guest-greeting {
+  max-width: 32ch;
+  margin: .75rem 0;
+  overflow-wrap: anywhere;
+  font-size: .92rem;
+}
+.envelope .guest-greeting { max-width: 76%; margin-inline: auto; }
+.guest-name { font-weight: 700; }
+.reading-progress {
+  position: fixed;
+  z-index: 6;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  pointer-events: none;
+  --progress: 0%;
+}
+.reading-progress span { display: block; height: 100%; width: var(--progress); background: #b47c40; }
+.reading-progress b {
+  position: absolute;
+  top: 0;
+  left: clamp(10px, var(--progress), 100% - 10px);
+  transform: translateX(-50%);
+  font-size: 15px;
+  line-height: 1;
+}
+.journey {
+  width: min(720px, 100% - 32px);
+  margin: 0 auto 1.4rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+}
+.journey a {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding: .45rem .3rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--wine);
+  text-decoration: none;
+  text-align: center;
+  font-size: .82rem;
+}
+.journey a:hover, .journey a[aria-current] { background: #eacda5; border-color: var(--gold); }
+.journey b { font-size: 1.2rem; }
+.closing-ornaments { display: flex; align-items: end; justify-content: center; gap: 1.2rem; }
+.namaste { display: inline-block; font-size: 2.1rem; transform-origin: center bottom; }
+.closing-diya {
+  position: relative;
+  width: 1.65rem;
+  height: .55rem;
+  margin-bottom: .3rem;
+  border-radius: 0 0 85% 85%;
+  background: linear-gradient(#f8c679,#a55e32);
+  box-shadow: 0 0 15px #e8a84b69;
+}
+.closing-diya::before {
+  content: '';
+  position: absolute;
+  bottom: .42rem;
+  left: 42%;
+  width: .32rem;
+  height: .72rem;
+  border-radius: 80% 25% 70% 65%;
+  background: #ffda87;
+  box-shadow: 0 0 12px #ffc96a;
+  transform-origin: center bottom;
+}
+.guest-link {
+  width: min(100%, 470px);
+  padding: .65rem;
+  border: 1px solid #ac7d57;
+  text-align: left;
+}
+.guest-link summary { cursor: pointer; }
+.guest-link form { margin-top: .65rem; }
+.guest-link-controls { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
+.guest-link input {
+  min-width: 0;
+  flex: 1 1 12rem;
+  padding: .45rem .6rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+@media (max-width: 420px) {
+  .journey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .closing-ornaments.reveal .namaste { animation: bow 1.4s ease-in-out; }
+  .closing-diya::before { animation: flame 2.2s ease-in-out infinite alternate; }
+  @keyframes bow { 50% { transform: rotate(-9deg) translateY(3px); } }
+  @keyframes flame { from { transform: rotate(-6deg) scaleY(.84); } to { transform: rotate(5deg) scaleY(1.08); } }
+}

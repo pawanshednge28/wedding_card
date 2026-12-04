@@ -1,7 +1,9 @@
 const get = (id) => document.getElementById(id);
-let english = false;
-const message = (hindi, translation) => english ? translation : hindi;
-const formatNumber = (value, digits = 1) => value.toLocaleString(english ? 'en-IN' : 'hi-IN-u-nu-deva', { useGrouping: false, minimumIntegerDigits: digits });
+let language = 'hi';
+const message = (hindi, english, marathi = hindi) => ({ hi: hindi, en: english, mr: marathi })[language];
+const formatNumber = (value, digits = 1) => value.toLocaleString(
+  message('hi-IN-u-nu-deva', 'en-IN', 'mr-IN-u-nu-deva'), { useGrouping: false, minimumIntegerDigits: digits }
+);
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const status = get('status');
 let statusTimer;
@@ -37,12 +39,12 @@ const musicToggle = get('music-toggle');
 const mute = get('mute');
 function syncMusic() {
   musicToggle.setAttribute('aria-pressed', String(!music.paused));
-  musicToggle.setAttribute('aria-label', music.paused ? message('विवाह संगीत चलाएँ', 'Play wedding music') : message('विवाह संगीत रोकें', 'Pause wedding music'));
+  musicToggle.setAttribute('aria-label', music.paused ? message('विवाह संगीत चलाएँ', 'Play wedding music', 'विवाह संगीत सुरू करा') : message('विवाह संगीत रोकें', 'Pause wedding music', 'विवाह संगीत थांबवा'));
   mute.hidden = music.paused;
 }
 function playMusic() {
   music.play().catch(error => {
-    if (error.name !== 'AbortError') report(message('संगीत शुरू नहीं हुआ। फिर से संगीत का बटन दबाएँ।', 'Music could not start. Tap the music button to try again.'));
+    if (error.name !== 'AbortError') report(message('संगीत शुरू नहीं हुआ। फिर से संगीत का बटन दबाएँ।', 'Music could not start. Tap the music button to try again.', 'संगीत सुरू झाले नाही. संगीताचे बटण पुन्हा दाबा.'));
   });
 }
 musicToggle.addEventListener('click', () => music.paused ? playMusic() : music.pause());
@@ -57,7 +59,7 @@ mute.addEventListener('click', () => {
 
 function syncMute() {
   mute.setAttribute('aria-label', music.muted
-    ? message('आवाज़ चालू करें', 'Unmute music') : message('आवाज़ बंद करें', 'Mute music'));
+    ? message('आवाज़ चालू करें', 'Unmute music', 'आवाज सुरू करा') : message('आवाज़ बंद करें', 'Mute music', 'आवाज बंद करा'));
 }
 
 const entrance = get('entrance');
@@ -78,7 +80,7 @@ if (typeof entrance.showModal === 'function') {
 for (const control of document.querySelectorAll('[data-petals]')) {
   control.addEventListener('click', () => {
     shower();
-    report(message('वर-वधू के लिए शुभाशीष!', 'Blessings for the couple!'));
+    report(message('वर-वधू के लिए शुभाशीष!', 'Blessings for the couple!', 'वधू-वरांना शुभाशीर्वाद!'));
   });
 }
 
@@ -113,7 +115,7 @@ if (motion.matches && 'IntersectionObserver' in window) {
       observer.unobserve(entry.target);
     }
   }, { threshold: .15 });
-  for (const element of document.querySelectorAll('.portraits article, .event, .gallery-photo')) observer.observe(element);
+  for (const element of document.querySelectorAll('.portraits article, .event, .gallery-photo, .closing-ornaments')) observer.observe(element);
 }
 
 const photos = [...document.querySelectorAll('.gallery-photo')];
@@ -135,7 +137,7 @@ function setSlides(active) {
   clearInterval(slideshow);
   slideshow = active ? setInterval(() => display(current + 1), 3800) : undefined;
   slides.textContent = active ? 'Ⅱ' : '▶';
-  slides.setAttribute('aria-label', active ? message('स्लाइडशो रोकें', 'Pause slideshow') : message('स्लाइडशो शुरू करें', 'Play slideshow'));
+  slides.setAttribute('aria-label', active ? message('स्लाइडशो रोकें', 'Pause slideshow', 'छायाचित्रमाला थांबवा') : message('स्लाइडशो शुरू करें', 'Play slideshow', 'छायाचित्रमाला सुरू करा'));
   slides.setAttribute('aria-pressed', String(active));
 }
 function openPhoto(index, autoplay) {
@@ -150,7 +152,10 @@ for (const [index, photo] of photos.entries()) {
     openPhoto(index, false);
   });
 }
-get('gallery-play').addEventListener('click', () => openPhoto(0, true));
+get('gallery-play').addEventListener('click', () => {
+  if (music.paused) playMusic();
+  openPhoto(0, true);
+});
 get('close-photo').addEventListener('click', () => viewer.close());
 viewer.addEventListener('close', () => setSlides(false));
 slides.addEventListener('click', () => setSlides(!slideshow));
@@ -172,44 +177,120 @@ largePhoto.addEventListener('touchend', event => {
   touch = undefined;
 }, { passive: true });
 largePhoto.addEventListener('touchcancel', () => { touch = undefined; });
-get('share').addEventListener('click', () => {
-  const invitationText = message('चेतन और हंसिका के विवाह का स्नेहपूर्ण निमंत्रण। मंगलवार, १९ जनवरी २०२७, शाम ६:४५ बजे, खंडवा।', 'Join Chetan and Hansika for their wedding on Tuesday, 19 January 2027 at 6:45 PM IST in Khandwa.');
-  const invitation = location.protocol === 'https:' ? '\n' + location.href.split('#')[0] : '';
-  window.open('https://wa.me/?text=' + encodeURIComponent(invitationText + invitation), '_blank', 'noopener');
+const normalizeGuest = (value) => Array.from((value || '').replace(/\s+/g, ' ').trim()).slice(0, 60).join('');
+const guest = normalizeGuest(new URLSearchParams(location.search).get('guest'));
+const guestGreetings = [...document.querySelectorAll('.guest-greeting')];
+const publicInvitation = 'https://pawanshednge28.github.io/wedding_card/';
+function inviteUrl(name) {
+  const url = new URL(publicInvitation);
+  if (name) url.searchParams.set('guest', name);
+  return url.href;
+}
+function invitationText() {
+  return message(
+    'चेतन और हंसिका के विवाह का स्नेहपूर्ण निमंत्रण। मंगलवार, १९ जनवरी २०२७, शाम ६:४५ बजे, खंडवा।',
+    'Join Chetan and Hansika for their wedding on Tuesday, 19 January 2027 at 6:45 PM IST in Khandwa.',
+    'चेतन आणि हंसिका यांच्या विवाहाचे सस्नेह निमंत्रण. मंगळवार, १९ जानेवारी २०२७, सायंकाळी ६:४५ वाजता, खंडवा.'
+  );
+}
+const whatsAppShare = (name) => 'https://wa.me/?text=' + encodeURIComponent(invitationText() + '\n' + inviteUrl(name));
+get('share').addEventListener('click', () => window.open(whatsAppShare(guest), '_blank', 'noopener'));
+get('guest-link-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const input = get('guest-input');
+  const name = normalizeGuest(input.value);
+  if (!name) {
+    input.focus();
+    return;
+  }
+  get('guest-url').value = inviteUrl(name);
+  get('share-guest').href = whatsAppShare(name);
+  get('guest-result').hidden = false;
+});
+get('guest-input').addEventListener('input', () => { get('guest-result').hidden = true; });
+get('copy-guest').addEventListener('click', async () => {
+  const url = get('guest-url');
+  try {
+    await navigator.clipboard.writeText(url.value);
+    report(message('लिंक कॉपी हो गया।', 'Link copied.', 'लिंक कॉपी झाली.'));
+  } catch {
+    url.select();
+    report(message('चुने हुए लिंक को कॉपी करें।', 'Copy the selected link.', 'निवडलेली लिंक कॉपी करा.'));
+  }
 });
 
-
-const toggles = [...document.querySelectorAll('.language-toggle')];
+const languageControls = [...document.querySelectorAll('.language-select')];
 const translations = [];
 for (const element of document.querySelectorAll('[data-en]')) {
   const hindi = element.textContent;
-  translations.push(() => { element.textContent = message(hindi, element.dataset.en); });
+  translations.push(() => { element.textContent = message(hindi, element.dataset.en, element.dataset.mr); });
 }
 for (const attribute of ['alt', 'aria-label', 'href']) {
-  const translationAttribute = 'data-en-' + attribute;
-  for (const element of document.querySelectorAll('[' + translationAttribute + ']')) {
+  const en = 'data-en-' + attribute;
+  const mr = 'data-mr-' + attribute;
+  for (const element of document.querySelectorAll('[' + en + ']')) {
     const hindi = element.getAttribute(attribute);
-    translations.push(() => element.setAttribute(attribute, message(hindi, element.getAttribute(translationAttribute))));
+    translations.push(() => element.setAttribute(attribute, message(hindi, element.getAttribute(en), element.getAttribute(mr) ?? hindi)));
   }
 }
-const hindiTitle = document.title;
 const wishes = document.querySelector('a[href^="https://wa.me/918103356789"]');
-for (const toggle of toggles) {
-  toggle.addEventListener('click', () => {
-    english = !english;
-    document.documentElement.lang = english ? 'en' : 'hi';
-    document.title = message(hindiTitle, 'Chetan & Hansika · Wedding Invitation');
-    for (const translate of translations) translate();
-    for (const button of toggles) button.setAttribute('aria-checked', String(english));
-    wishes.href = 'https://wa.me/918103356789?text=' + encodeURIComponent(
-      message('चेतन और हंसिका को विवाह की हार्दिक शुभकामनाएँ!', 'Warm wedding wishes to Chetan and Hansika!')
-    );
-    status.textContent = '';
-    tick();
-    syncMusic();
-    syncMute();
-    slides.setAttribute('aria-label', slideshow
-      ? message('स्लाइडशो रोकें', 'Pause slideshow') : message('स्लाइडशो शुरू करें', 'Play slideshow'));
-    if (viewer.open) display(current);
-  });
+function updateLanguage(next) {
+  language = next;
+  document.documentElement.lang = language;
+  for (const translate of translations) translate();
+  for (const control of languageControls) control.value = language;
+  for (const greeting of guestGreetings) {
+    greeting.hidden = !guest;
+    greeting.querySelector('.guest-name').textContent = guest
+      ? message('प्रिय ' + guest + ' जी एवं परिवार,', 'Dear ' + guest + ' and family,', 'प्रिय ' + guest + ' आणि परिवार,') : '';
+  }
+  wishes.href = 'https://wa.me/918103356789?text=' + encodeURIComponent(message(
+    'चेतन और हंसिका को विवाह की हार्दिक शुभकामनाएँ!',
+    'Warm wedding wishes to Chetan and Hansika!',
+    'चेतन आणि हंसिकाला विवाहाच्या हार्दिक शुभेच्छा!'
+  ));
+  if (!get('guest-result').hidden) {
+    get('share-guest').href = whatsAppShare(normalizeGuest(get('guest-input').value));
+  }
+  status.textContent = '';
+  tick();
+  syncMusic();
+  syncMute();
+  slides.setAttribute('aria-label', slideshow
+    ? message('स्लाइडशो रोकें', 'Pause slideshow', 'छायाचित्रमाला थांबवा')
+    : message('स्लाइडशो शुरू करें', 'Play slideshow', 'छायाचित्रमाला सुरू करा'));
+  if (viewer.open) display(current);
 }
+for (const control of languageControls) {
+  control.addEventListener('change', () => updateLanguage(control.value));
+}
+updateLanguage('hi');
+
+const progress = get('reading-progress');
+const journey = [...document.querySelectorAll('.journey a')].map(link => ({
+  link,
+  event: get(link.hash.slice(1)),
+}));
+let progressFrame = 0;
+function updateProgress() {
+  progressFrame = 0;
+  const height = document.documentElement.scrollHeight - innerHeight;
+  const fraction = height > 0 ? Math.min(1, Math.max(0, scrollY / height)) : 0;
+  progress.style.setProperty('--progress', (fraction * 100) + '%');
+  let active;
+  for (const item of journey) {
+    if (item.event.getBoundingClientRect().top <= innerHeight * .55) active = item;
+  }
+  for (const item of journey) {
+    if (item === active) item.link.setAttribute('aria-current', 'location');
+    else item.link.removeAttribute('aria-current');
+  }
+}
+function scheduleProgress() {
+  if (!progressFrame) progressFrame = requestAnimationFrame(updateProgress);
+}
+addEventListener('scroll', scheduleProgress, { passive: true });
+addEventListener('resize', scheduleProgress);
+addEventListener('load', scheduleProgress, { once: true });
+get('entrance').addEventListener('close', scheduleProgress, { once: true });
+scheduleProgress();

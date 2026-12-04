@@ -5,117 +5,140 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#441d25">
   <meta name="description" content="खंडवा में १९ जनवरी २०२७ को चेतन और हंसिका के विवाह का स्नेहपूर्ण निमंत्रण।">
-  <title data-en="Chetan &amp; Hansika · Wedding Invitation">चेतन संग हंसिका · विवाह निमंत्रण</title>
+  <title data-en="Chetan &amp; Hansika · Wedding Invitation" data-mr="चेतन संग हंसिका · विवाह निमंत्रण">चेतन संग हंसिका · विवाह निमंत्रण</title>
   <link rel="icon" href="assets/images/favicon.ico">
-  <link rel="stylesheet" href="assets/css/royal.css?v=entrance-language">
-  <script src="assets/js/royal.js" defer></script>
+  <link rel="stylesheet" href="assets/css/royal.css?v=guest-journey">
+  <script src="assets/js/royal.js?v=guest-journey" defer></script>
 </head>
 <body>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"><span></span><b>🪷</b></div>
   <dialog id="entrance" class="entrance" aria-labelledby="welcome">
     <div class="door left" aria-hidden="true"></div><div class="door right" aria-hidden="true"></div>
     <div class="envelope">
-      <img src="assets/images/gannu.png" alt="श्री गणेश" data-en-alt="Lord Ganesha">
-      <p data-en="Salutations to Lord Ganesha">॥ श्री गणेशाय नमः ॥</p>
-      <h2 id="welcome" data-en="A warm invitation">स्नेहपूर्ण निमंत्रण</h2>
-      <button type="button" id="enter" class="action"><span data-en="Open invitation">निमंत्रण खोलें</span> ✦</button>
+      <img src="assets/images/gannu.png" alt="श्री गणेश" data-en-alt="Lord Ganesha" data-mr-alt="श्री गणेश">
+      <p data-en="Salutations to Lord Ganesha" data-mr="॥ श्री गणेशाय नमः ॥">॥ श्री गणेशाय नमः ॥</p>
+      <h2 id="welcome" data-en="A warm invitation" data-mr="सस्नेह निमंत्रण">स्नेहपूर्ण निमंत्रण</h2>
+      <div class="guest-greeting" hidden>
+        <p class="guest-name"></p>
+        <p data-en="You and your family are warmly invited to Chetan and Hansika’s wedding." data-mr="चेतन आणि हंसिका यांच्या शुभविवाहास आपण सहपरिवार सादर निमंत्रित आहात.">आपको चेतन और हंसिका के शुभ विवाह में सपरिवार सादर आमंत्रित करते हैं।</p>
+      </div>
+      <button type="button" id="enter" class="action"><span data-en="Open invitation" data-mr="निमंत्रण उघडा">निमंत्रण खोलें</span> ✦</button>
     </div>
-    <button type="button" class="language-toggle entrance-language" role="switch" aria-label="English" aria-checked="false"><span data-en="English">English</span> <span class="switch-track" aria-hidden="true"></span></button>
+    <select class="language-select entrance-language" aria-label="भाषा" data-en-aria-label="Language" data-mr-aria-label="भाषा">
+        <option value="hi" lang="hi">हिंदी</option>
+        <option value="mr" lang="mr">मराठी</option>
+        <option value="en" lang="en">English</option>
+      </select>
   </dialog>
   <header id="top">
-    <a class="monogram" href="#top" aria-label="चेतन और हंसिका" data-en-aria-label="Chetan and Hansika"><span data-en="Chetan">चेतन</span> <i data-en="&amp;">संग</i> <span data-en="Hansika">हंसिका</span></a>
-    <button type="button" id="menu" aria-expanded="false" aria-controls="nav" data-en="Menu">मेनू</button>
-    <nav id="nav" aria-label="विवाह निमंत्रण" data-en-aria-label="Wedding invitation">
-      <a href="#events" data-en="Functions">कार्यक्रम</a>
-      <a href="#family" data-en="Family">परिवार</a>
-      <a href="#gallery" data-en="Gallery">तस्वीरें</a>
-      <a href="#wedding" data-en="Venue">विवाह स्थल</a>
+    <a class="monogram" href="#top" aria-label="चेतन और हंसिका" data-en-aria-label="Chetan and Hansika" data-mr-aria-label="चेतन आणि हंसिका"><span data-en="Chetan" data-mr="चेतन">चेतन</span> <i data-en="&amp;" data-mr="संग">संग</i> <span data-en="Hansika" data-mr="हंसिका">हंसिका</span></a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="nav" data-en="Menu" data-mr="मेनू">मेनू</button>
+    <nav id="nav" aria-label="विवाह निमंत्रण" data-en-aria-label="Wedding invitation" data-mr-aria-label="विवाह निमंत्रण">
+      <a href="#events" data-en="Functions" data-mr="कार्यक्रम">कार्यक्रम</a>
+      <a href="#family" data-en="Family" data-mr="परिवार">परिवार</a>
+      <a href="#gallery" data-en="Gallery" data-mr="छायाचित्रे">तस्वीरें</a>
+      <a href="#wedding" data-en="Venue" data-mr="विवाहस्थळ">विवाह स्थल</a>
     </nav>
-    <button type="button" class="language-toggle" role="switch" aria-label="English" aria-checked="false"><span data-en="English">English</span> <span class="switch-track" aria-hidden="true"></span></button>
+    <select class="language-select" aria-label="भाषा" data-en-aria-label="Language" data-mr-aria-label="भाषा">
+        <option value="hi" lang="hi">हिंदी</option>
+        <option value="mr" lang="mr">मराठी</option>
+        <option value="en" lang="en">English</option>
+      </select>
   </header>
   <main>
     <section id="introduction" class="hero">
       <div class="hero-copy">
-        <p class="eyebrow" data-en="The wedding of">मंगल परिणय</p>
-        <h1 id="title" tabindex="-1"><span data-en="Chetan">चेतन</span> <i data-en="&amp;">संग</i> <span data-en="Hansika">हंसिका</span></h1>
-        <p class="date" data-en="19 January 2027 · Khandwa">१९ जनवरी २०२७ · खंडवा</p>
-        <div id="countdown" class="countdown" aria-label="विवाह की उलटी गिनती" data-en-aria-label="Wedding countdown">
-          <span><b id="days">००</b><small data-en="Days">दिन</small></span><span><b id="hours">००</b><small data-en="Hours">घंटे</small></span>
-          <span><b id="minutes">००</b><small data-en="Minutes">मिनट</small></span><span><b id="seconds">००</b><small data-en="Seconds">सेकंड</small></span>
+        <p class="eyebrow" data-en="The wedding of" data-mr="मंगल परिणय">मंगल परिणय</p>
+        <h1 id="title" tabindex="-1"><span data-en="Chetan" data-mr="चेतन">चेतन</span> <i data-en="&amp;" data-mr="संग">संग</i> <span data-en="Hansika" data-mr="हंसिका">हंसिका</span></h1>
+        <p class="date" data-en="19 January 2027 · Khandwa" data-mr="१९ जानेवारी २०२७ · खंडवा">१९ जनवरी २०२७ · खंडवा</p>
+        <div class="guest-greeting" hidden>
+        <p class="guest-name"></p>
+        <p data-en="You and your family are warmly invited to Chetan and Hansika’s wedding." data-mr="चेतन आणि हंसिका यांच्या शुभविवाहास आपण सहपरिवार सादर निमंत्रित आहात.">आपको चेतन और हंसिका के शुभ विवाह में सपरिवार सादर आमंत्रित करते हैं।</p>
+      </div>
+        <div id="countdown" class="countdown" aria-label="विवाह की उलटी गिनती" data-en-aria-label="Wedding countdown" data-mr-aria-label="विवाहाची उलटगणना">
+          <span><b id="days">००</b><small data-en="Days" data-mr="दिवस">दिन</small></span><span><b id="hours">००</b><small data-en="Hours" data-mr="तास">घंटे</small></span>
+          <span><b id="minutes">००</b><small data-en="Minutes" data-mr="मिनिटे">मिनट</small></span><span><b id="seconds">००</b><small data-en="Seconds" data-mr="सेकंद">सेकंड</small></span>
         </div>
         <div class="actions">
-          <a class="action" href="assets/wedding.ics" data-en-href="assets/wedding-en.ics" download data-en="Save the date">तारीख सहेजें</a>
-          <button class="action outline" type="button" data-petals data-en="Shower flowers">फूल बरसाएँ</button>
-          <a class="action outline" href="#blessings-title" data-en="Family blessings">परिवार का आशीर्वाद</a>
+          <a class="action" href="assets/wedding.ics" data-en-href="assets/wedding-en.ics" download data-en="Save the date" data-mr="तारीख जतन करा">तारीख सहेजें</a>
+          <button class="action outline" type="button" data-petals data-en="Shower flowers" data-mr="पुष्पवृष्टी">फूल बरसाएँ</button>
+          <a class="action outline" href="#blessings-title" data-en="Family blessings" data-mr="कुटुंबीयांचे आशीर्वाद">परिवार का आशीर्वाद</a>
         </div>
       </div>
-      <figure class="royal-frame hero-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.48%20PM%20%281%29.jpeg" alt="चेतन और हंसिका साथ में" data-en-alt="Chetan and Hansika together" fetchpriority="high"></figure>
+      <figure class="royal-frame hero-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.48%20PM%20%281%29.jpeg" alt="चेतन और हंसिका साथ में" data-en-alt="Chetan and Hansika together" data-mr-alt="चेतन आणि हंसिका एकत्र" fetchpriority="high"></figure>
       <span class="bell" aria-hidden="true"></span>
     </section>
     <section id="couple" class="couple wrap">
-      <h2 data-en="Meet the couple">वर और वधू</h2>
+      <h2 data-en="Meet the couple" data-mr="वधू आणि वर">वर और वधू</h2>
       <div class="portraits">
-        <article><figure class="royal-frame"><img src="assets/images/chetan-portrait.jpeg" alt="चेतन" data-en-alt="Chetan" loading="lazy"></figure>
-          <h3 data-en="Chetan">चेतन</h3><p data-en="Son of Mr. Ravindra Lakshaman Shendge and Mrs. Sarla Ravindra Shendge">श्री रविन्द्र लक्ष्मण शेंडगे और श्रीमती सरला रविन्द्र शेंडगे के सुपुत्र</p></article>
+        <article><figure class="royal-frame"><img src="assets/images/chetan-portrait.jpeg" alt="चेतन" data-en-alt="Chetan" data-mr-alt="चेतन" loading="lazy"></figure>
+          <h3 data-en="Chetan" data-mr="चेतन">चेतन</h3><p data-en="Son of Mr. Ravindra Lakshaman Shendge and Mrs. Sarla Ravindra Shendge" data-mr="श्री रविन्द्र लक्ष्मण शेंडगे आणि सौ. सरला रविन्द्र शेंडगे यांचे चिरंजीव">श्री रविन्द्र लक्ष्मण शेंडगे और श्रीमती सरला रविन्द्र शेंडगे के सुपुत्र</p></article>
         <span class="flourish" aria-hidden="true">✿</span>
-        <article><figure class="royal-frame"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.50%20PM%20%282%29.jpeg" alt="हंसिका" data-en-alt="Hansika" loading="lazy"></figure>
-          <h3 data-en="Hansika">हंसिका</h3><p data-en="Daughter of Mr. Jitendra Babaji Thorat and Mrs. Sarla Babaji Thorat">श्री जितेन्द्र बाबाजी थोरात और श्रीमती सरला बाबाजी थोरात की सुपुत्री</p></article>
+        <article><figure class="royal-frame"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.50%20PM%20%282%29.jpeg" alt="हंसिका" data-en-alt="Hansika" data-mr-alt="हंसिका" loading="lazy"></figure>
+          <h3 data-en="Hansika" data-mr="हंसिका">हंसिका</h3><p data-en="Daughter of Mr. Jitendra Babaji Thorat and Mrs. Sarla Babaji Thorat" data-mr="श्री जितेन्द्र बाबाजी थोरात आणि सौ. सरला बाबाजी थोरात यांची कन्या">श्री जितेन्द्र बाबाजी थोरात और श्रीमती सरला बाबाजी थोरात की सुपुत्री</p></article>
       </div>
     </section>
     <section id="events" class="celebrations">
-      <h2 data-en="Wedding celebrations">विवाह समारोह</h2>
+      <h2 data-en="Wedding celebrations" data-mr="विवाह सोहळा">विवाह समारोह</h2>
+      <nav class="journey" aria-label="विवाह की यात्रा" data-en-aria-label="Wedding journey" data-mr-aria-label="विवाहाचा प्रवास">
+        <a href="#tilak"><b data-en="17" data-mr="१७">१७</b><span data-en="Mehendi &amp; Sangeet" data-mr="मेहंदी व संगीत">मेहंदी और संगीत</span></a>
+        <a href="#ring"><b data-en="18" data-mr="१८">१८</b><span data-en="Ganesh Puja &amp; Haldi" data-mr="गणेश पूजन व हळदी">गणेश पूजन और हल्दी</span></a>
+        <a href="#dwarchar"><b data-en="19" data-mr="१९">१९</b><span data-en="Wedding ceremony" data-mr="शुभविवाह">शुभ विवाह</span></a>
+        <a href="#wedding"><b data-en="19" data-mr="१९">१९</b><span data-en="Wedding dinner" data-mr="स्वरुचिभोज">विवाह भोज</span></a>
+      </nav>
       <article id="tilak" class="event mehendi wrap">
-        <img src="assets/images/mehendi-photo.jpeg" alt="मेहंदी लगे हाथ में अंगूठी पहनाते हुए" data-en-alt="A ring being placed on a henna-decorated hand" loading="lazy">
-        <div><p class="eyebrow" data-en="Sunday · 17 January 2027">रविवार · १७ जनवरी २०२७</p><h3 data-en="Mehendi &amp; Sangeet">मेहंदी और संगीत</h3>
-        <p data-en="5:00 PM IST">शाम ५:०० बजे</p><p data-en="At home · Kundleshwar Ward, Khandwa">निवास पर · कुंडलेश्वर वार्ड, खंडवा</p></div>
+        <img src="assets/images/mehendi-photo.jpeg" alt="मेहंदी लगे हाथ में अंगूठी पहनाते हुए" data-en-alt="A ring being placed on a henna-decorated hand" data-mr-alt="मेहंदी लावलेल्या हातात अंगठी घालताना" loading="lazy">
+        <div><p class="eyebrow" data-en="Sunday · 17 January 2027" data-mr="रविवार · १७ जानेवारी २०२७">रविवार · १७ जनवरी २०२७</p><h3 data-en="Mehendi &amp; Sangeet" data-mr="मेहंदी व संगीत">मेहंदी और संगीत</h3>
+        <p data-en="5:00 PM IST" data-mr="सायंकाळी ५:०० वाजता">शाम ५:०० बजे</p><p data-en="At home · Kundleshwar Ward, Khandwa" data-mr="निवासस्थानी · कुंडलेश्वर वॉर्ड, खंडवा">निवास पर · कुंडलेश्वर वार्ड, खंडवा</p></div>
       </article>
       <article id="ring" class="event haldi wrap">
-        <div class="haldi-art"><img src="assets/images/gannu.png" alt="गणेश पूजन के लिए श्री गणेश" data-en-alt="Lord Ganesha for Ganesh Puja" loading="lazy"><span class="marigolds" aria-hidden="true">✿ ❋ ✿</span><span class="turmeric-bowl" aria-hidden="true"></span></div>
-        <div><p class="eyebrow" data-en="Monday · 18 January 2027">सोमवार · १८ जनवरी २०२७</p><h3 data-en="Ganesh Puja &amp; Haldi">श्री गणेश पूजन और हल्दी</h3>
-        <p data-en="5:00 PM IST">शाम ५:०० बजे</p><p data-en="Ganesh Gaushala, Padam Nagar, Khandwa">गणेश गौशाला, पदम नगर, खंडवा</p>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Ganesh+Gaushala%2C+Padam+Nagar%2C+Khandwa" data-en="Haldi directions ↗">हल्दी का स्थान ↗</a></div>
+        <div class="haldi-art"><img src="assets/images/gannu.png" alt="गणेश पूजन के लिए श्री गणेश" data-en-alt="Lord Ganesha for Ganesh Puja" data-mr-alt="गणेश पूजनासाठी श्री गणेश" loading="lazy"><span class="marigolds" aria-hidden="true">✿ ❋ ✿</span><span class="turmeric-bowl" aria-hidden="true"></span></div>
+        <div><p class="eyebrow" data-en="Monday · 18 January 2027" data-mr="सोमवार · १८ जानेवारी २०२७">सोमवार · १८ जनवरी २०२७</p><h3 data-en="Ganesh Puja &amp; Haldi" data-mr="श्री गणेश पूजन व हळदी">श्री गणेश पूजन और हल्दी</h3>
+        <p data-en="5:00 PM IST" data-mr="सायंकाळी ५:०० वाजता">शाम ५:०० बजे</p><p data-en="Ganesh Gaushala, Padam Nagar, Khandwa" data-mr="गणेश गौशाळा, पदम नगर, खंडवा">गणेश गौशाला, पदम नगर, खंडवा</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Ganesh+Gaushala%2C+Padam+Nagar%2C+Khandwa" data-en="Haldi directions ↗" data-mr="हळदीचे ठिकाण ↗">हल्दी का स्थान ↗</a></div>
       </article>
       <article id="dwarchar" class="event ceremony wrap">
-        <img src="assets/images/golden-mandap.webp" alt="फूलों की मालाओं से सजा विवाह मंडप" data-en-alt="Wedding mandap decorated with flower garlands" loading="lazy">
-        <div><p class="eyebrow" data-en="Tuesday · 19 January 2027">मंगलवार · १९ जनवरी २०२७</p><h3 data-en="Wedding ceremony">शुभ विवाह</h3>
-        <p data-en="6:45 PM IST · Goraj Muhurat">शाम ६:४५ बजे · गोरज मुहूर्त</p></div>
+        <img src="assets/images/golden-mandap.webp" alt="फूलों की मालाओं से सजा विवाह मंडप" data-en-alt="Wedding mandap decorated with flower garlands" data-mr-alt="फुलांच्या माळांनी सजवलेला विवाह मंडप" loading="lazy">
+        <div><p class="eyebrow" data-en="Tuesday · 19 January 2027" data-mr="मंगळवार · १९ जानेवारी २०२७">मंगलवार · १९ जनवरी २०२७</p><h3 data-en="Wedding ceremony" data-mr="श्री शुभ लग्न">शुभ विवाह</h3>
+        <p data-en="6:45 PM IST · Goraj Muhurat" data-mr="सायंकाळी ६:४५ वाजता · गोरज मुहूर्त">शाम ६:४५ बजे · गोरज मुहूर्त</p></div>
       </article>
       <article id="wedding" class="event dinner wrap">
-        <img src="assets/images/wedding.jpg" alt="विवाह की रस्म की सजावटी तस्वीर" data-en-alt="Decorative photograph of a wedding ritual" loading="lazy">
-        <div><p class="eyebrow" data-en="Tuesday · 19 January 2027">मंगलवार · १९ जनवरी २०२७</p><h3 data-en="Wedding dinner &amp; venue">विवाह भोज और स्थल</h3>
-        <p data-en="From 7:30 PM IST">शाम ७:३० बजे से</p>
-        <p data-en="Shri Tulja Bhavani Mata Parisar, Khandwa, Madhya Pradesh">श्री तुलजा भवानी माता परिसर, खंडवा, मध्य प्रदेश</p>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Shri+Tulja+Bhavani+Mata+Parisar%2C+Khandwa" data-en="Get directions ↗">रास्ता देखें ↗</a>
+        <img src="assets/images/wedding.jpg" alt="विवाह की रस्म की सजावटी तस्वीर" data-en-alt="Decorative photograph of a wedding ritual" data-mr-alt="विवाह विधीचे सजावटीचे छायाचित्र" loading="lazy">
+        <div><p class="eyebrow" data-en="Tuesday · 19 January 2027" data-mr="मंगळवार · १९ जानेवारी २०२७">मंगलवार · १९ जनवरी २०२७</p><h3 data-en="Wedding dinner &amp; venue" data-mr="स्वरुचिभोज व विवाहस्थळ">विवाह भोज और स्थल</h3>
+        <p data-en="From 7:30 PM IST" data-mr="सायंकाळी ७:३० वाजल्यापासून">शाम ७:३० बजे से</p>
+        <p data-en="Shri Tulja Bhavani Mata Parisar, Khandwa, Madhya Pradesh" data-mr="श्री तुळजा भवानी माता परिसर, खंडवा, मध्य प्रदेश">श्री तुलजा भवानी माता परिसर, खंडवा, मध्य प्रदेश</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Shri+Tulja+Bhavani+Mata+Parisar%2C+Khandwa" data-en="Get directions ↗" data-mr="मार्ग पहा ↗">रास्ता देखें ↗</a>
         <p><a href="tel:+918103356789" data-en="+91 81033 56789">+९१ ८१०३३ ५६७८९</a> · <a href="tel:+917974449895" data-en="+91 79744 49895">+९१ ७९७४४ ४९८९५</a></p></div>
       </article>
     </section>
     <section id="family" class="family wrap">
-      <h2 data-en="The Shendge Family">॥ शेंडगे परिवार ॥</h2>
-      <p class="family-line" data-en="Please grace the wedding with your presence.">आपकी उपस्थिति से विवाह समारोह की शोभा बढ़ेगी।</p>
-      <section class="blessings" aria-labelledby="blessings-title"><h3 id="blessings-title" data-en="Blessings of our departed elders">॥ दिवंगत बुज़ुर्गों का आशीर्वाद ॥</h3><ul><li data-en="Late Shri Gojappa Dhondiba Shendge">स्व. श्री गोजाप्पा धोंडिबा शेंडगे</li><li data-en="Late Shantabai Gojappa Shendge">स्व. शांताबाई गोजाप्पा शेंडगे</li><li data-en="Late Shri Ramacandr Dhondiba Shendge">स्व. श्री रामचंद्र धोंडिबा शेंडगे</li><li data-en="Late Anusu&#x27;Iy Ramacandr Shendge">स्व. अनुसुईया रामचंद्र शेंडगे</li><li data-en="Late Shri Lakshaman Dhondiba Shendge">स्व. श्री लक्ष्मण धोंडिबा शेंडगे</li><li data-en="Late Lilaba&#x27;I Lakshaman Shendge">स्व. लीलाबाई लक्ष्मण शेंडगे</li><li data-en="Late Shri Mukes Shivaji Shendge">स्व. श्री मुकेश शिवाजी शेंडगे</li></ul></section>
+      <h2 data-en="The Shendge Family" data-mr="॥ शेंडगे परिवार ॥">॥ शेंडगे परिवार ॥</h2>
+      <p class="family-line" data-en="Please grace the wedding with your presence." data-mr="आपल्या उपस्थितीने विवाह सोहळ्याची शोभा वाढवावी.">आपकी उपस्थिति से विवाह समारोह की शोभा बढ़ेगी।</p>
+      <section class="blessings" aria-labelledby="blessings-title"><h3 id="blessings-title" data-en="Blessings of our departed elders" data-mr="॥ यांचा आशीर्वाद ॥">॥ दिवंगत बुज़ुर्गों का आशीर्वाद ॥</h3><ul><li data-en="Late Shri Gojappa Dhondiba Shendge">स्व. श्री गोजाप्पा धोंडिबा शेंडगे</li><li data-en="Late Shantabai Gojappa Shendge">स्व. शांताबाई गोजाप्पा शेंडगे</li><li data-en="Late Shri Ramacandr Dhondiba Shendge">स्व. श्री रामचंद्र धोंडिबा शेंडगे</li><li data-en="Late Anusu&#x27;Iy Ramacandr Shendge">स्व. अनुसुईया रामचंद्र शेंडगे</li><li data-en="Late Shri Lakshaman Dhondiba Shendge">स्व. श्री लक्ष्मण धोंडिबा शेंडगे</li><li data-en="Late Lilaba&#x27;I Lakshaman Shendge">स्व. लीलाबाई लक्ष्मण शेंडगे</li><li data-en="Late Shri Mukes Shivaji Shendge">स्व. श्री मुकेश शिवाजी शेंडगे</li></ul></section>
 <div class="family-grid">
   <div class="family-stack">
-<details open><summary data-en="Well-wishers">॥ शुभचिंतक ॥</summary>
-<table class="family-pairs" aria-label="॥ शुभचिंतक ॥" data-en-aria-label="Well-wishers"><tbody>
+<details open><summary data-en="Well-wishers" data-mr="॥ आपले अभिलाषी ॥">॥ शुभचिंतक ॥</summary>
+<table class="family-pairs" aria-label="॥ शुभचिंतक ॥" data-en-aria-label="Well-wishers" data-mr-aria-label="॥ आपले अभिलाषी ॥"><tbody>
 <tr><td data-en="Late Shri Maruti Dhondiba Shendge">स्व. श्री मारुति धोंडिबा शेंडगे</td><td data-en="Mrs. Sakuntal Maruti Shendge">गं.भा. शकुंतला मारुति शेंडगे</td></tr>
 <tr><td data-en="Late Shri Shivaji Dhondiba Shendge">स्व. श्री शिवाजी धोंडिबा शेंडगे</td><td data-en="Mrs. Taraba&#x27;I Shivaji Shendge">गं.भा. ताराबाई शिवाजी शेंडगे</td></tr>
 <tr><td data-en="Late Shri Narendra Lakshaman Shendge">स्व. श्री नरेन्द्र लक्ष्मण शेंडगे</td><td data-en="Mrs. Sobh Narendra Shendge">गं.भा. शोभा नरेन्द्र शेंडगे</td></tr>
 <tr><td data-en="Late Shri Raju Gojappa Shendge">स्व. श्री राजु गोजाप्पा शेंडगे</td><td data-en="Mrs. Sarad Raju Shendge">गं.भा. शारदा राजु शेंडगे</td></tr>
 <tr><td data-en="Late Shri Santos Lakshaman Shendge">स्व. श्री संतोष लक्ष्मण शेंडगे</td><td data-en="Mrs. Min Santos Shendge">गं.भा. मीना संतोष शेंडगे</td></tr>
 </tbody></table></details>
-<details open><summary data-en="Our guides">॥ हमारे मार्गदर्शक ॥</summary><ul><li data-en="Shri Sahebarav Bhivasan Patil (Ullas Nagar)">श्री साहेबराव भिवसण पाटील (उल्लास नगर)</li><li data-en="Shri Rajendr Ramadas Kare (Jalaganv)">श्री राजेन्द्र रामदास करे (जलगांव)</li><li data-en="Shri Sunil Kisanarav Kare (Jalaganv)">श्री सुनील किशनराव करे (जलगांव)</li><li data-en="Shri Mohan Ramadas Dagade (Igatpuri)">श्री मोहन रामदास दगाडे (ईगतपुरी)</li><li data-en="Shri Raju Ramadas Dagade (Igatpuri)">श्री राजु रामदास दगाडे (ईगतपुरी)</li><li data-en="Shri Dipak Kesavarav Padhare (Badod)">श्री दिपक केशवराव पाढरे (बडोदा)</li><li data-en="Shri Dattatrey Bhalacandr Kare (Pandharapur)">श्री दत्तात्रेय भालचंद्र करे (पंढरपुर)</li></ul></details>
-<details open><summary data-en="Organisers">॥ व्यवस्थापक ॥</summary><ul><li data-en="Shri Asok Balappa Irkar (Kolhapur)">श्री अशोक बालप्पा ईरकर (कोल्हापुर)</li><li data-en="Shri Prakas Syamarav Wagh (Khandwa)">श्री प्रकाश श्यामराव वाघ (खण्डवा)</li><li data-en="Shri Prasant Dagadub Madane (Indaur)">श्री प्रशांत दगडुबा मदने (इन्दौर)</li><li data-en="Shri Abasaheb Bha&#x27;Uso Gadade (Kolhapur)">श्री आबासाहेब भाऊसो गडदे (कोल्हापुर)</li><li data-en="Shri Amol Asok Irkar (Karad)">श्री अमोल अशोक ईरकर (कराड)</li><li data-en="Shri Santos Bhimasing Patil (Surat)">श्री संतोष भीमसिंग पाटील (सुरत)</li><li data-en="Shri Dilip Rajaram Wagh (Khandwa)">श्री दिलीप राजाराम वाघ (खण्डवा)</li><li data-en="Shri Lakshaman Ekanath Badangar (Khandwa)">श्री लक्ष्मण एकनाथ बडंगर (खण्डवा)</li><li data-en="Shri Gajanan Pralhad Lavate (Seganv)">श्री गजानन प्रल्हाद लवटे (शेगांव)</li><li data-en="Shri Sudhakar Pralhad Lavate (Seganv)">श्री सुधाकर प्रल्हाद लवटे (शेगांव)</li></ul></details>
-<details open><summary data-en="Maternal uncles">॥ मामा ॥</summary><ul><li data-en="Shri Syam Baliram More (Dhule)">श्री श्याम बळिराम मोरे (धुले)</li><li data-en="Shri Ambadas Sukhadev Marakad (Murtijapur)">श्री अम्बादास सुखदेव मारकड (मूर्तिजापुर)</li><li data-en="Shri Dipak Kasinath More (Nashik)">श्री दिपक काशीनाथ मोरे (नासिक)</li><li data-en="Shri Sankararav Dhondiba Pokale (Khandwa)">श्री शंकरराव धोंडिबा पोकळे (खण्डवा)</li><li data-en="Shri Candrakant Dattatrey More (Dhule)">श्री चन्द्रकांत दत्तात्रेय मोरे (धुले)</li><li data-en="Shri Govind Dattatrey More (Mama)">श्री गोविंद दत्तात्रेय मोरे (मामा)</li><li data-en="Shendge family: Lakshit, Roshan">समस्त शेंडगे परिवार : लक्षित, रोशन</li></ul></details>
+<details open><summary data-en="Our guides" data-mr="॥ आमचे मार्गदर्शक ॥">॥ हमारे मार्गदर्शक ॥</summary><ul><li data-en="Shri Sahebarav Bhivasan Patil (Ullas Nagar)">श्री साहेबराव भिवसण पाटील (उल्लास नगर)</li><li data-en="Shri Rajendr Ramadas Kare (Jalaganv)">श्री राजेन्द्र रामदास करे (जलगांव)</li><li data-en="Shri Sunil Kisanarav Kare (Jalaganv)">श्री सुनील किशनराव करे (जलगांव)</li><li data-en="Shri Mohan Ramadas Dagade (Igatpuri)">श्री मोहन रामदास दगाडे (ईगतपुरी)</li><li data-en="Shri Raju Ramadas Dagade (Igatpuri)">श्री राजु रामदास दगाडे (ईगतपुरी)</li><li data-en="Shri Dipak Kesavarav Padhare (Badod)">श्री दिपक केशवराव पाढरे (बडोदा)</li><li data-en="Shri Dattatrey Bhalacandr Kare (Pandharapur)">श्री दत्तात्रेय भालचंद्र करे (पंढरपुर)</li></ul></details>
+<details open><summary data-en="Organisers" data-mr="॥ व्यवस्थापक ॥">॥ व्यवस्थापक ॥</summary><ul><li data-en="Shri Asok Balappa Irkar (Kolhapur)">श्री अशोक बालप्पा ईरकर (कोल्हापुर)</li><li data-en="Shri Prakas Syamarav Wagh (Khandwa)">श्री प्रकाश श्यामराव वाघ (खण्डवा)</li><li data-en="Shri Prasant Dagadub Madane (Indaur)">श्री प्रशांत दगडुबा मदने (इन्दौर)</li><li data-en="Shri Abasaheb Bha&#x27;Uso Gadade (Kolhapur)">श्री आबासाहेब भाऊसो गडदे (कोल्हापुर)</li><li data-en="Shri Amol Asok Irkar (Karad)">श्री अमोल अशोक ईरकर (कराड)</li><li data-en="Shri Santos Bhimasing Patil (Surat)">श्री संतोष भीमसिंग पाटील (सुरत)</li><li data-en="Shri Dilip Rajaram Wagh (Khandwa)">श्री दिलीप राजाराम वाघ (खण्डवा)</li><li data-en="Shri Lakshaman Ekanath Badangar (Khandwa)">श्री लक्ष्मण एकनाथ बडंगर (खण्डवा)</li><li data-en="Shri Gajanan Pralhad Lavate (Seganv)">श्री गजानन प्रल्हाद लवटे (शेगांव)</li><li data-en="Shri Sudhakar Pralhad Lavate (Seganv)">श्री सुधाकर प्रल्हाद लवटे (शेगांव)</li></ul></details>
+<details open><summary data-en="Maternal uncles" data-mr="॥ मामा ॥">॥ मामा ॥</summary><ul><li data-en="Shri Syam Baliram More (Dhule)">श्री श्याम बळिराम मोरे (धुले)</li><li data-en="Shri Ambadas Sukhadev Marakad (Murtijapur)">श्री अम्बादास सुखदेव मारकड (मूर्तिजापुर)</li><li data-en="Shri Dipak Kasinath More (Nashik)">श्री दिपक काशीनाथ मोरे (नासिक)</li><li data-en="Shri Sankararav Dhondiba Pokale (Khandwa)">श्री शंकरराव धोंडिबा पोकळे (खण्डवा)</li><li data-en="Shri Candrakant Dattatrey More (Dhule)">श्री चन्द्रकांत दत्तात्रेय मोरे (धुले)</li><li data-en="Shri Govind Dattatrey More (Mama)">श्री गोविंद दत्तात्रेय मोरे (मामा)</li><li data-en="Shendge family: Lakshit, Roshan" data-mr="समस्त शेंडगे परिवार : लक्षित, रोशन">समस्त शेंडगे परिवार : लक्षित, रोशन</li></ul></details>
   </div>
   <div class="family-stack">
-<details open><summary data-en="Our family">॥ हमारे परिवारजन ॥</summary>
-<table class="family-pairs" aria-label="॥ हमारे परिवारजन ॥" data-en-aria-label="Our family"><tbody>
+<details open><summary data-en="Our family" data-mr="॥ आपले नम्र ॥">॥ हमारे परिवारजन ॥</summary>
+<table class="family-pairs" aria-label="॥ हमारे परिवारजन ॥" data-en-aria-label="Our family" data-mr-aria-label="॥ आपले नम्र ॥"><tbody>
 <tr><td data-en="Shri Ravindra Lakshaman Shendge">श्री रविन्द्र लक्ष्मण शेंडगे</td><td data-en="Mrs. Sarla Ravindra Shendge">सौ. सरला रविन्द्र शेंडगे</td></tr>
 <tr><td data-en="Shri Vilas Gojappa Shendge">श्री विलास गोजाप्पा शेंडगे</td><td data-en="Mrs. Anit Vilas Shendge">सौ. अनिता विलास शेंडगे</td></tr>
 <tr><td data-en="Shri Ganes Shivaji Shendge">श्री गणेश शिवाजी शेंडगे</td><td data-en="Mrs. Jyoti Ganes Shendge">सौ. ज्योति गणेश शेंडगे</td></tr>
 <tr><td data-en="Shri Vijay Maruti Shendge">श्री विजय मारुति शेंडगे</td><td></td></tr>
 <tr><td data-en="Shri Anand Maruti Shendge">श्री आनंद मारुति शेंडगे</td><td data-en="Mrs. Kavit Anand Shendge">सौ. कविता आनंद शेंडगे</td></tr>
 <tr><td data-en="Shri Yoges Vilas Shendge">श्री योगेश विलास शेंडगे</td><td data-en="Mrs. Srad&#x27;Dh Yoges Shendge">सौ. श्रद्धा योगेश शेंडगे</td></tr>
-</tbody></table><table class="family-pairs family-other" aria-label="हमारे परिवारजन — अन्य नाम" data-en-aria-label="Other family members"><tbody>
+</tbody></table><table class="family-pairs family-other" aria-label="हमारे परिवारजन — अन्य नाम" data-en-aria-label="Other family members" data-mr-aria-label="आपले नम्र — इतर नावे"><tbody>
 <tr><td data-en="Chi. Golu Narendra Shendge">चि. गोलु नरेन्द्र शेंडगे</td><td data-en="Chi. Krsn Mukes Shendge">चि. कृष्णा मुकेश शेंडगे</td></tr>
 <tr><td data-en="Chi. Pavan Santos Shendge">चि. पवन संतोष शेंडगे</td><td data-en="Chi. Mayank Raju Shendge">चि. मयंक राजु शेंडगे</td></tr>
 <tr><td data-en="Chi. Hari Ganes Shendge">चि. हरि गणेश शेंडगे</td><td data-en="Chi. Yas Ravindra Shendge">चि. यश रविन्द्र शेंडगे</td></tr>
@@ -123,59 +146,75 @@
 <tr><td data-en="Chi. Ganes Vijay Shendge">चि. गणेश विजय शेंडगे</td><td data-en="Kum. Gayatri Vijay Shendge">कु. गायत्री विजय शेंडगे</td></tr>
 <tr><td data-en="Kum. Divyanshi Vilas Shendge">कु. दिव्यांशी विलास शेंडगे</td><td></td></tr>
 </tbody></table></details>
-<details open><summary data-en="Coordinators">॥ कार्यवाहक ॥</summary><ul><li data-en="Shri Sukalal Yasavant Govekar (Nashik)">श्री सुकलाल यशवंत गोवेकर (नासिक)</li><li data-en="Shri Raju Tryambak Thorat (Maleganv)">श्री राजु त्र्यंबक थोरात (मालेगांव)</li><li data-en="Shri Asok Budh Bagale (Surat)">श्री अशोक बुधा बागले (सुरत)</li><li data-en="Shri Sacin Suryakant Vadakate (Nashik)">श्री सचिन सुर्यकांत वडकते (नासिक)</li><li data-en="Shri Samadhan Viththalarav Shendge (Nashik)">श्री समाधान विठ्ठलराव शेंडगे (नासिक)</li><li data-en="Shri Bapu Budh Masad (Dhule)">श्री बापु बुधा मासाड (धुलिया)</li><li data-en="Shri Baliram Ramadas Kalavar (Deheganv)">श्री बलीराम रामदास कलवर (देहेगांव)</li><li data-en="Shri Sunil Bhimarav Vaghamode (Dodanc)">श्री सुनिल भीमराव वाघमोडे (दोडांचा)</li><li data-en="Shri Mahendr Sitaram Hake (Sirapur Maharastr)">श्री महेन्द्र सीताराम हाके (सिरपुर महाराष्ट्र)</li><li data-en="Shri Manoj Cind Kumar (Nashik)">श्री मनोज चिंदा कुमर (नासिक)</li><li data-en="Shri Sandip Bapu Pokale (Khandwa)">श्री संदीप बापु पोकळे (खण्डवा)</li><li data-en="Shri Manis Subhash Saragar (Khandwa)">श्री मनीष सुभाष सरगर (खण्डवा)</li></ul></details>
-<details open><summary data-en="An invitation from the children">॥ बाल मनुहार ॥</summary><ul><li data-en="Please join us at our uncle’s wedding.">हमारे मामा की शादी में ज़रूर आइए।</li><li data-en="Tushar, Aditi, Harsh, Prachi, Ayush">तुषार, आदिती, हर्ष, प्राची, आयुष</li></ul></details>
+<details open><summary data-en="Coordinators" data-mr="॥ कार्यवाहक ॥">॥ कार्यवाहक ॥</summary><ul><li data-en="Shri Sukalal Yasavant Govekar (Nashik)">श्री सुकलाल यशवंत गोवेकर (नासिक)</li><li data-en="Shri Raju Tryambak Thorat (Maleganv)">श्री राजु त्र्यंबक थोरात (मालेगांव)</li><li data-en="Shri Asok Budh Bagale (Surat)">श्री अशोक बुधा बागले (सुरत)</li><li data-en="Shri Sacin Suryakant Vadakate (Nashik)">श्री सचिन सुर्यकांत वडकते (नासिक)</li><li data-en="Shri Samadhan Viththalarav Shendge (Nashik)">श्री समाधान विठ्ठलराव शेंडगे (नासिक)</li><li data-en="Shri Bapu Budh Masad (Dhule)">श्री बापु बुधा मासाड (धुलिया)</li><li data-en="Shri Baliram Ramadas Kalavar (Deheganv)">श्री बलीराम रामदास कलवर (देहेगांव)</li><li data-en="Shri Sunil Bhimarav Vaghamode (Dodanc)">श्री सुनिल भीमराव वाघमोडे (दोडांचा)</li><li data-en="Shri Mahendr Sitaram Hake (Sirapur Maharastr)">श्री महेन्द्र सीताराम हाके (सिरपुर महाराष्ट्र)</li><li data-en="Shri Manoj Cind Kumar (Nashik)">श्री मनोज चिंदा कुमर (नासिक)</li><li data-en="Shri Sandip Bapu Pokale (Khandwa)">श्री संदीप बापु पोकळे (खण्डवा)</li><li data-en="Shri Manis Subhash Saragar (Khandwa)">श्री मनीष सुभाष सरगर (खण्डवा)</li></ul></details>
+<details open><summary data-en="An invitation from the children" data-mr="॥ बाल मनुहार ॥">॥ बाल मनुहार ॥</summary><ul><li data-en="Please join us at our uncle’s wedding." data-mr="आमच्या मामाच्या लग्नाला यावे">हमारे मामा की शादी में ज़रूर आइए।</li><li data-en="Tushar, Aditi, Harsh, Prachi, Ayush">तुषार, आदिती, हर्ष, प्राची, आयुष</li></ul></details>
   </div>
-  <details class="family-invitation" open><summary data-en="Invitation hosts">॥ आमंत्रण ॥</summary><ul><li data-en="Shri Ravindra Lakshaman Shendge (Chhotu Mantri)">श्री रविन्द्र लक्ष्मण शेंडगे (छोटू मंत्री)</li><li data-en="Mrs. Sarla Ravindra Shendge">सौ. सरला रविन्द्र शेंडगे</li><li data-en="Shri Ahilyabai Holkar Dhangar Samaj, Khandwa">श्री आहिल्याबाई होलकर धनगर समाज खण्डवा</li></ul></details>
+  <details class="family-invitation" open><summary data-en="Invitation hosts" data-mr="॥ आमंत्रण ॥">॥ आमंत्रण ॥</summary><ul><li data-en="Shri Ravindra Lakshaman Shendge (Chhotu Mantri)">श्री रविन्द्र लक्ष्मण शेंडगे (छोटू मंत्री)</li><li data-en="Mrs. Sarla Ravindra Shendge">सौ. सरला रविन्द्र शेंडगे</li><li data-en="Shri Ahilyabai Holkar Dhangar Samaj, Khandwa" data-mr="श्री आहिल्याबाई होलकर धनगर समाज खण्डवा">श्री आहिल्याबाई होलकर धनगर समाज खण्डवा</li></ul></details>
 </div>
     </section>
     <section id="gallery" class="gallery wrap">
-      <h2 data-en="Our Beautiful Moments">हमारे जीवन के कुछ खूबसूरत पल</h2>
-      <button type="button" id="gallery-play" class="action outline" data-en="Play slideshow">तस्वीरों का स्लाइडशो देखें</button>
-      <div class="masonry"><a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.47%20PM%20%281%29.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.47%20PM%20%281%29.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" loading="lazy" decoding="async"></a>
-<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.47%20PM.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.47%20PM.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" loading="lazy" decoding="async"></a>
-<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.48%20PM.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.48%20PM.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" loading="lazy" decoding="async"></a>
-<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.47%20PM%20%282%29.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.47%20PM%20%282%29.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" loading="lazy" decoding="async"></a>
-<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.49%20PM.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.49%20PM.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" loading="lazy" decoding="async"></a>
-<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.50%20PM.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.50%20PM.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" loading="lazy" decoding="async"></a>
-<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.52%20PM%20%281%29.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.52%20PM%20%281%29.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" loading="lazy" decoding="async"></a>
-<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.52%20PM%20%282%29.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.52%20PM%20%282%29.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" loading="lazy" decoding="async"></a>
-<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.52%20PM.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.52%20PM.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" loading="lazy" decoding="async"></a>
-<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.51%20PM%20%281%29.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.51%20PM%20%281%29.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" loading="lazy" decoding="async"></a>
-<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.51%20PM%20%282%29.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.51%20PM%20%282%29.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" loading="lazy" decoding="async"></a>
-<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.51%20PM.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.51%20PM.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" loading="lazy" decoding="async"></a>
-<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.53%20PM.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.53%20PM.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" loading="lazy" decoding="async"></a>
+      <h2 data-en="Our Beautiful Moments" data-mr="आमच्या आयुष्यातील काही सुंदर क्षण">हमारे जीवन के कुछ खूबसूरत पल</h2>
+      <button type="button" id="gallery-play" class="action outline" data-en="Play slideshow" data-mr="छायाचित्रमाला सुरू करा">तस्वीरों का स्लाइडशो देखें</button>
+      <div class="masonry"><a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.47%20PM%20%281%29.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.47%20PM%20%281%29.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" data-mr-alt="चेतन आणि हंसिका" loading="lazy" decoding="async"></a>
+<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.47%20PM.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.47%20PM.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" data-mr-alt="चेतन आणि हंसिका" loading="lazy" decoding="async"></a>
+<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.48%20PM.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.48%20PM.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" data-mr-alt="चेतन आणि हंसिका" loading="lazy" decoding="async"></a>
+<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.47%20PM%20%282%29.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.47%20PM%20%282%29.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" data-mr-alt="चेतन आणि हंसिका" loading="lazy" decoding="async"></a>
+<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.49%20PM.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.49%20PM.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" data-mr-alt="चेतन आणि हंसिका" loading="lazy" decoding="async"></a>
+<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.50%20PM.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.50%20PM.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" data-mr-alt="चेतन आणि हंसिका" loading="lazy" decoding="async"></a>
+<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.52%20PM%20%281%29.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.52%20PM%20%281%29.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" data-mr-alt="चेतन आणि हंसिका" loading="lazy" decoding="async"></a>
+<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.52%20PM%20%282%29.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.52%20PM%20%282%29.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" data-mr-alt="चेतन आणि हंसिका" loading="lazy" decoding="async"></a>
+<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.52%20PM.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.52%20PM.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" data-mr-alt="चेतन आणि हंसिका" loading="lazy" decoding="async"></a>
+<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.51%20PM%20%281%29.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.51%20PM%20%281%29.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" data-mr-alt="चेतन आणि हंसिका" loading="lazy" decoding="async"></a>
+<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.51%20PM%20%282%29.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.51%20PM%20%282%29.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" data-mr-alt="चेतन आणि हंसिका" loading="lazy" decoding="async"></a>
+<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.51%20PM.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.51%20PM.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" data-mr-alt="चेतन आणि हंसिका" loading="lazy" decoding="async"></a>
+<a href="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.53%20PM.jpeg" class="gallery-photo"><img src="assets/images/WhatsApp%20Unknown%202026-12-01%20at%2012.09.59%20PM/WhatsApp%20Image%202026-12-01%20at%2012.09.53%20PM.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" data-mr-alt="चेतन आणि हंसिका" loading="lazy" decoding="async"></a>
 
       </div>
-      <a href="assets/images/family-photo.jpeg" class="gallery-photo gallery-family-photo"><img src="assets/images/family-photo.jpeg" alt="चेतन और हंसिका परिवार के साथ" data-en-alt="Chetan and Hansika with family" loading="lazy" decoding="async"></a>
+      <a href="assets/images/family-photo.jpeg" class="gallery-photo gallery-family-photo"><img src="assets/images/family-photo.jpeg" alt="चेतन और हंसिका परिवार के साथ" data-en-alt="Chetan and Hansika with family" data-mr-alt="चेतन आणि हंसिका कुटुंबीयांसोबत" loading="lazy" decoding="async"></a>
     </section>
     <section id="note" class="closing">
+      <div class="closing-ornaments" aria-hidden="true"><span class="closing-diya"></span><span class="namaste">🙏</span><span class="closing-diya"></span></div>
       <div class="closing-copy">
-        <h2 data-en="Your presence is our joy">आपकी उपस्थिति ही हमारी खुशी है</h2>
-        <p data-en="May your blessings bring joy to the start of our life together.">आपके आशीर्वाद से हमारे नए जीवन की शुरुआत मंगलमय हो।</p>
-        <p data-en="We warmly invite you and your family to bless the bride and groom.">आपसे विनम्र निवेदन है कि सपरिवार पधारकर वर-वधू को आशीर्वाद दें।</p>
-        <p><strong data-en="With love from">स्नेह सहित आमंत्रक</strong><br data-en="The Shendge and Thorat families">समस्त शेंडगे और थोरात परिवार</p>
+        <h2 data-en="Your presence is our joy" data-mr="आपली उपस्थिती हाच आमचा आनंद">आपकी उपस्थिति ही हमारी खुशी है</h2>
+        <p data-en="May your blessings bring joy to the start of our life together." data-mr="आपल्या शुभाशीर्वादाने आमच्या नवजीवनाची सुरुवात मंगलमय होवो.">आपके आशीर्वाद से हमारे नए जीवन की शुरुआत मंगलमय हो।</p>
+        <p data-en="We warmly invite you and your family to bless the bride and groom." data-mr="आपण सहपरिवार उपस्थित राहून वधू-वरांना शुभाशीर्वाद द्यावेत, ही नम्र विनंती.">आपसे विनम्र निवेदन है कि सपरिवार पधारकर वर-वधू को आशीर्वाद दें।</p>
+        <p><strong data-en="With love from" data-mr="सस्नेह निमंत्रक">स्नेह सहित आमंत्रक</strong><br><span data-en="The Shendge and Thorat families" data-mr="समस्त शेंडगे परिवार व थोरात परिवार">समस्त शेंडगे और थोरात परिवार</span></p>
       </div>
-      <img class="closing-photo" src="assets/images/closing-couple.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" loading="lazy">
+      <img class="closing-photo" src="assets/images/closing-couple.jpeg" alt="चेतन और हंसिका" data-en-alt="Chetan and Hansika" data-mr-alt="चेतन आणि हंसिका" loading="lazy">
       <div class="actions">
-        <a class="action" href="https://wa.me/918103356789?text=%E0%A4%9A%E0%A5%87%E0%A4%A4%E0%A4%A8%20%E0%A4%94%E0%A4%B0%20%E0%A4%B9%E0%A4%82%E0%A4%B8%E0%A4%BF%E0%A4%95%E0%A4%BE%20%E0%A4%95%E0%A5%8B%20%E0%A4%B5%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B9%20%E0%A4%95%E0%A5%80%20%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%95%20%E0%A4%B6%E0%A5%81%E0%A4%AD%E0%A4%95%E0%A4%BE%E0%A4%AE%E0%A4%A8%E0%A4%BE%E0%A4%8F%E0%A4%81%21" data-en="Send wedding wishes">शुभकामनाएँ भेजें</a>
-        <button type="button" class="action outline" id="share" data-en="Share invitation">निमंत्रण साझा करें</button>
-        <a class="action outline" href="https://www.google.com/maps/search/?api=1&amp;query=Shri+Tulja+Bhavani+Mata+Parisar%2C+Khandwa" data-en="Get directions">रास्ता देखें</a>
-        <a class="action outline" href="assets/marathi-invitation.pdf" download data-en="Download original Marathi invitation">निमंत्रण पत्र डाउनलोड करें</a>
-        <button class="action outline" type="button" data-petals data-en="Shower flowers">फूल बरसाएँ</button>
+        <a class="action" href="https://wa.me/918103356789?text=%E0%A4%9A%E0%A5%87%E0%A4%A4%E0%A4%A8%20%E0%A4%94%E0%A4%B0%20%E0%A4%B9%E0%A4%82%E0%A4%B8%E0%A4%BF%E0%A4%95%E0%A4%BE%20%E0%A4%95%E0%A5%8B%20%E0%A4%B5%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B9%20%E0%A4%95%E0%A5%80%20%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%95%20%E0%A4%B6%E0%A5%81%E0%A4%AD%E0%A4%95%E0%A4%BE%E0%A4%AE%E0%A4%A8%E0%A4%BE%E0%A4%8F%E0%A4%81%21" data-en="Send wedding wishes" data-mr="शुभेच्छा पाठवा">शुभकामनाएँ भेजें</a>
+        <button type="button" class="action outline" id="share" data-en="Share invitation" data-mr="निमंत्रण शेअर करा">निमंत्रण साझा करें</button>
+        <a class="action outline" href="https://www.google.com/maps/search/?api=1&amp;query=Shri+Tulja+Bhavani+Mata+Parisar%2C+Khandwa" data-en="Get directions" data-mr="मार्ग पहा">रास्ता देखें</a>
+        <a class="action outline" href="assets/marathi-invitation.pdf" download data-en="Download original Marathi invitation" data-mr="पत्रिका डाउनलोड करा">निमंत्रण पत्र डाउनलोड करें</a>
+        <button class="action outline" type="button" data-petals data-en="Shower flowers" data-mr="पुष्पवृष्टी">फूल बरसाएँ</button>
       </div>
+      <details class="guest-link">
+        <summary data-en="Create a named invitation link" data-mr="नावासह निमंत्रणाची लिंक तयार करा">नाम वाला निमंत्रण लिंक बनाएँ</summary>
+        <form id="guest-link-form">
+          <label for="guest-input" data-en="Guest name" data-mr="पाहुण्याचे नाव">अतिथि का नाम</label>
+          <div class="guest-link-controls">
+            <input id="guest-input" maxlength="60" required>
+            <button type="submit" class="action" data-en="Create link" data-mr="लिंक तयार करा">लिंक बनाएँ</button>
+          </div>
+          <div class="guest-link-controls" id="guest-result" hidden>
+            <input id="guest-url" readonly aria-label="निमंत्रण लिंक" data-en-aria-label="Invitation link" data-mr-aria-label="निमंत्रणाची लिंक">
+            <button type="button" id="copy-guest" class="action" data-en="Copy link" data-mr="लिंक कॉपी करा">लिंक कॉपी करें</button>
+            <a id="share-guest" class="action" target="_blank" rel="noopener noreferrer" data-en="Share on WhatsApp" data-mr="व्हॉट्सॲपवर पाठवा">व्हॉट्सऐप पर भेजें</a>
+          </div>
+        </form>
+      </details>
     </section>
   </main>
-  <dialog class="lightbox" id="lightbox" aria-label="विवाह की तस्वीरें" data-en-aria-label="Wedding photographs">
-    <div class="lightbox-top"><button id="slides" type="button" aria-label="स्लाइडशो शुरू करें" data-en-aria-label="Play slideshow" aria-pressed="false">▶</button><button id="close-photo" type="button" aria-label="तस्वीरें बंद करें" data-en-aria-label="Close gallery">×</button></div>
+  <dialog class="lightbox" id="lightbox" aria-label="विवाह की तस्वीरें" data-en-aria-label="Wedding photographs" data-mr-aria-label="विवाहाची छायाचित्रे">
+    <div class="lightbox-top"><button id="slides" type="button" aria-label="स्लाइडशो शुरू करें" data-en-aria-label="Play slideshow" data-mr-aria-label="छायाचित्रमाला सुरू करा" aria-pressed="false">▶</button><button id="close-photo" type="button" aria-label="तस्वीरें बंद करें" data-en-aria-label="Close gallery" data-mr-aria-label="छायाचित्रे बंद करा">×</button></div>
     <img id="large-photo" alt="">
-    <div class="lightbox-controls"><button id="previous" type="button" aria-label="पिछली तस्वीर" data-en-aria-label="Previous photograph">‹</button><output id="photo-count"></output><button id="next" type="button" aria-label="अगली तस्वीर" data-en-aria-label="Next photograph">›</button></div>
+    <div class="lightbox-controls"><button id="previous" type="button" aria-label="पिछली तस्वीर" data-en-aria-label="Previous photograph" data-mr-aria-label="मागील छायाचित्र">‹</button><output id="photo-count"></output><button id="next" type="button" aria-label="अगली तस्वीर" data-en-aria-label="Next photograph" data-mr-aria-label="पुढील छायाचित्र">›</button></div>
   </dialog>
   <audio id="music" src="assets/audio/wedding2.mp3" preload="none" loop></audio>
   <div class="floating">
-    <button type="button" id="music-toggle" aria-label="विवाह संगीत चलाएँ" data-en-aria-label="Play wedding music" aria-pressed="false">♫</button>
-    <button type="button" id="mute" aria-label="आवाज़ बंद करें" data-en-aria-label="Mute music" aria-pressed="false" hidden>◖</button>
-    <a id="back-top" href="#top" aria-label="ऊपर जाएँ" data-en-aria-label="Back to top">↑</a>
+    <button type="button" id="music-toggle" aria-label="विवाह संगीत चलाएँ" data-en-aria-label="Play wedding music" data-mr-aria-label="विवाह संगीत सुरू करा" aria-pressed="false">♫</button>
+    <button type="button" id="mute" aria-label="आवाज़ बंद करें" data-en-aria-label="Mute music" data-mr-aria-label="आवाज बंद करा" aria-pressed="false" hidden>◖</button>
+    <a id="back-top" href="#top" aria-label="ऊपर जाएँ" data-en-aria-label="Back to top" data-mr-aria-label="पुन्हा सुरुवातीला">↑</a>
   </div>
   <div id="petals" aria-hidden="true"></div>
   <p class="status" id="status" role="status"></p>
