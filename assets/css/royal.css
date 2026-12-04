@@ -109,7 +109,13 @@ header{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-c
   color: var(--wine);
   font-size: .8rem;
 }
-.envelope .language-toggle { margin: .4rem 0; }
+.entrance-language {
+  position: absolute;
+  z-index: 1;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+}
+.entrance.opening .entrance-language { visibility: hidden; }
 .switch-track {
   display: inline-block;
   position: relative;
