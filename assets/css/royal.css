@@ -142,3 +142,5 @@ header{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-c
   width: min(100%, 640px);
   margin: 1rem auto 0;
 }
+
+html[lang="hi"] :is(.monogram, .hero h1) i { margin-inline-end: .2em; }
