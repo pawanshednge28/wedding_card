@@ -94,3 +94,39 @@ header{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-c
 .portraits .royal-frame img { aspect-ratio: auto; height: auto; object-fit: contain; object-position: center top; }
 
 .family-stack { display: grid; gap: .8rem; min-width: 0; }
+
+.language-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 38px;
+  padding: .35rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--paper);
+  color: var(--wine);
+  font-size: .8rem;
+}
+.envelope .language-toggle { margin: .4rem 0; }
+.switch-track {
+  display: inline-block;
+  position: relative;
+  flex: 0 0 27px;
+  width: 27px;
+  height: 15px;
+  border-radius: 99px;
+  background: #a58f83;
+}
+.switch-track::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: white;
+}
+.language-toggle[aria-checked="true"] .switch-track { background: var(--wine); }
+.language-toggle[aria-checked="true"] .switch-track::before { left: 14px; }
