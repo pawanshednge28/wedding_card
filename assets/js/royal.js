@@ -220,27 +220,46 @@ photoStage.addEventListener('touchcancel', () => { touch = undefined; });
 const guestGreetings = [...document.querySelectorAll('.guest-greeting')];
 const publicInvitation = 'https://pawanshednge28.github.io/wedding_card/';
 const invitationKey = {"kty":"EC","x":"v2XKcMjchYDPC7OhRdFw-LmDXyVqnw5ldokrvXsyytQ","y":"syW4RAM4P4xXT3fm5tWX-4bKohOCyhpvwLWCvc-Cixg","crv":"P-256"};
-let guest = '';
+const knownSpellings = new Map([
+  ['sarla', 'सरला'], ['shendge', 'शेंडगे'], ['shendge.', 'शेंडगे.'],
+  ['chetan', 'चेतन'], ['hansika', 'हंसिका'], ['pawan', 'पवन'],
+  ['ravindra', 'रविन्द्र'], ['thorat', 'थोरात'], ['akash', 'आकाश'],
+  ['khandelwal', 'खंडेलवाल'], ['rahul', 'राहुल']
+]);
+function knownGuestSpelling(name) {
+  if (/^[\p{Script=Devanagari}\p{M}\s.,'’&-]+$/u.test(name)) return name;
+  const words = name.split(/\s+/).map(word => knownSpellings.get(word.toLowerCase()));
+  return words.every(Boolean) ? words.join(' ') : '';
+}
+let guest = null;
 
 async function readVerifiedGuest() {
   const params = new URLSearchParams(location.search);
   const name = params.get('guest');
+  const deva = params.get('guestDeva');
   const proof = params.get('sig') || '';
-  if (!name || name.length > 120 || !/^[A-Za-z0-9_-]{86}$/.test(proof) || !crypto.subtle) return '';
+  if (!name || name.length > 120 || (deva !== null && (!deva || deva.length > 120)) ||
+      !/^[A-Za-z0-9_-]{86}$/.test(proof) || !crypto.subtle) return null;
   try {
     const signature = Uint8Array.from(atob(proof.replace(/-/g, '+').replace(/_/g, '/') + '=='), char => char.charCodeAt(0));
     const key = await crypto.subtle.importKey('jwk', invitationKey, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
-    const payload = new TextEncoder().encode('wedding-card-guest:v1:' + name);
-    return await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, signature, payload) ? name : '';
+    const signedName = deva === null
+      ? 'wedding-card-guest:v1:' + name
+      : 'wedding-card-guest:v2:' + JSON.stringify([name, deva]);
+    if (!await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, signature, new TextEncoder().encode(signedName))) {
+      return null;
+    }
+    return { name, deva: deva || knownGuestSpelling(name) || name };
   } catch {
-    return '';
+    return null;
   }
 }
 function updateGreeting() {
   for (const greeting of guestGreetings) {
     greeting.hidden = !guest;
     greeting.querySelector('.guest-name').textContent = guest
-      ? message('प्रिय ' + guest + ' जी एवं परिवार,', 'Dear ' + guest + ' and family,', 'प्रिय ' + guest + ' आणि परिवार,') : '';
+      ? message('प्रिय ' + guest.deva + ' जी एवं परिवार,', 'Dear ' + guest.name + ' and family,',
+          'प्रिय ' + guest.deva + ' आणि परिवार,') : '';
   }
 }
 readVerifiedGuest().then(name => {
