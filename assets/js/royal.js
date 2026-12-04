@@ -68,19 +68,34 @@ function syncMute() {
 }
 
 const entrance = get('entrance');
+function revealInvitation() {
+  const photo = document.querySelector('.hero-photo');
+  if (photo.classList.contains('photo-reveal')) return;
+  get('title').focus({ preventScroll: true });
+  get('title').classList.add('reveal');
+  photo.classList.add('photo-reveal');
+  shower();
+}
 if (typeof entrance.showModal === 'function') {
   entrance.showModal();
   get('enter').addEventListener('click', () => {
     if (entrance.classList.contains('opening')) return;
     playMusic();
     entrance.classList.add('opening');
-    setTimeout(() => entrance.close(), motion.matches ? 1000 : 0);
+    function closeEntrance() {
+      if (!entrance.open) return;
+      entrance.close();
+      revealInvitation();
+    }
+    if (!motion.matches) {
+      closeEntrance();
+      return;
+    }
+    const door = entrance.querySelector('.door.left');
+    door.addEventListener('transitionend', closeEntrance, { once: true });
+    setTimeout(closeEntrance, 1450);
   });
-  entrance.addEventListener('close', () => {
-    get('title').focus({ preventScroll: true });
-    get('title').classList.add('reveal');
-    shower();
-  }, { once: true });
+  entrance.addEventListener('close', revealInvitation, { once: true });
 }
 for (const control of document.querySelectorAll('[data-petals]')) {
   control.addEventListener('click', () => {
