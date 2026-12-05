@@ -20,10 +20,11 @@ function shower(style = 'petal') {
   for (let index = 0; index < 26; index += 1) {
     const petal = document.createElement('span');
     petal.className = style;
-    petal.style.setProperty('--x', (index * 37 % 99) + '%');
-    petal.style.setProperty('--duration', (3 + index % 5 * .4) + 's');
-    petal.style.setProperty('--delay', (index % 8 * .12) + 's');
-    petal.style.setProperty('--drift', ((index % 7 - 3) * 22) + 'px');
+    petal.style.setProperty('--x', `${3 + Math.random() * 94}%`);
+    petal.style.setProperty('--duration', `${3 + Math.random() * 2}s`);
+    petal.style.setProperty('--delay', `${Math.random() * 1.2}s`);
+    petal.style.setProperty('--drift', `${(Math.random() - .5) * 28}vw`);
+    petal.style.setProperty('--sway', `${(Math.random() - .5) * 16}vw`);
     petal.addEventListener('animationend', () => petal.remove(), { once: true });
     shower.append(petal);
   }
