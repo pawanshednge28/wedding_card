@@ -24,14 +24,10 @@ function shower(style = 'petal') {
     petal.style.setProperty('--duration', (3 + index % 5 * .4) + 's');
     petal.style.setProperty('--delay', (index % 8 * .12) + 's');
     petal.style.setProperty('--drift', ((index % 7 - 3) * 22) + 'px');
+    petal.addEventListener('animationend', () => petal.remove(), { once: true });
     shower.append(petal);
   }
-  petals.replaceChildren(shower);
-  setTimeout(() => {
-    for (const petal of [...petals.children]) {
-      if (petal.getAnimations().every(animation => animation.playState === 'finished')) petal.remove();
-    }
-  }, 6000);
+  petals.append(shower);
 }
 
 const music = get('music');
