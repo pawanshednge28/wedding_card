@@ -423,3 +423,10 @@ html[lang="en"] .portrait-family {
     animation: none;
   }
 }
+
+html[lang="en"] .hero-copy { container-type: inline-size; }
+html[lang="en"] .hero h1 {
+  white-space: nowrap;
+  font-size: min(3.9vw, 6rem);
+  font-size: min(10.5cqi, 6rem);
+}
