@@ -13,13 +13,13 @@ function report(message) {
   statusTimer = setTimeout(() => { status.textContent = ''; }, 4500);
 }
 
-function shower() {
+function shower(style = 'petal') {
   if (!motion.matches) return;
   const petals = get('petals');
   const shower = document.createDocumentFragment();
   for (let index = 0; index < 26; index += 1) {
     const petal = document.createElement('span');
-    petal.className = 'petal';
+    petal.className = style;
     petal.style.setProperty('--x', (index * 37 % 99) + '%');
     petal.style.setProperty('--duration', (3 + index % 5 * .4) + 's');
     petal.style.setProperty('--delay', (index % 8 * .12) + 's');
@@ -99,7 +99,7 @@ if (typeof entrance.showModal === 'function') {
 }
 for (const control of document.querySelectorAll('[data-petals]')) {
   control.addEventListener('click', () => {
-    shower();
+    shower('petal rose-petal');
     report(message('वर-वधू के लिए शुभाशीष!', 'Blessings for the couple!', 'वधू-वरांना शुभाशीर्वाद!'));
   });
 }
