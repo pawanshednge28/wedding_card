@@ -350,3 +350,34 @@ addEventListener('resize', scheduleProgress);
 addEventListener('load', scheduleProgress, { once: true });
 get('entrance').addEventListener('close', scheduleProgress, { once: true });
 scheduleProgress();
+
+const feedbackForm = get('wedding-feedback');
+feedbackForm.closest('details').addEventListener('toggle', () => {
+  const name = get('feedback-name');
+  if (!name.value && guest) name.value = language === 'en' ? guest.name : guest.deva || guest.name;
+});
+
+feedbackForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const name = get('feedback-name');
+  name.value = name.value.trim();
+  if (!feedbackForm.reportValidity()) return;
+
+  const button = feedbackForm.querySelector('button[type="submit"]');
+  const status = get('feedback-status');
+  button.disabled = true;
+  status.textContent = message('भेज रहे हैं…', 'Sending…', 'पाठवत आहे…');
+  try {
+    await fetch(feedbackForm.action, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: new URLSearchParams(new FormData(feedbackForm)),
+    });
+    status.textContent = message('आपकी राय भेज दी गई। धन्यवाद!', 'Thanks! Your feedback was sent.', 'अभिप्राय पाठवला. धन्यवाद!');
+    feedbackForm.reset();
+  } catch {
+    status.textContent = message('राय भेजने में दिक्कत हुई। फिर कोशिश करें।', 'Could not send feedback. Please try again.', 'अभिप्राय पाठवता आला नाही. पुन्हा प्रयत्न करा.');
+  } finally {
+    button.disabled = false;
+  }
+});
