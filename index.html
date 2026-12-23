@@ -7,8 +7,8 @@
   <meta name="description" content="खंडवा में १९ जनवरी २०२७ को चेतन और हंसिका के विवाह का स्नेहपूर्ण निमंत्रण।">
   <title data-en="Chetan &amp; Hansika · Wedding Invitation" data-mr="चेतन संग हंसिका · विवाह निमंत्रण">चेतन संग हंसिका · विवाह निमंत्रण</title>
   <link rel="icon" href="assets/images/favicon.ico">
-  <link rel="stylesheet" href="assets/css/royal.css?v=wedding-feedback">
-  <script src="assets/js/royal.js?v=wedding-feedback" defer></script>
+  <link rel="stylesheet" href="assets/css/royal.css?v=embedded-feedback">
+  <script src="assets/js/royal.js?v=embedded-feedback" defer></script>
 </head>
 <body>
   <div class="reading-progress" id="reading-progress" aria-hidden="true"><span></span><b>🪷</b></div>
@@ -189,23 +189,8 @@
       </div>
       <details class="feedback">
         <summary class="action outline" data-en="Give feedback" data-mr="अभिप्राय द्या">अपनी राय दें</summary>
-        <form id="wedding-feedback">
-          <label for="feedback-name" data-en="Your name" data-mr="तुमचे नाव">आपका नाम</label>
-          <input id="feedback-name" name="name" autocomplete="name" required maxlength="80">
-          <label for="feedback-rating" data-en="How did you like the invitation?" data-mr="निमंत्रण कसे वाटले?">निमंत्रण कैसा लगा?</label>
-          <select id="feedback-rating" name="rating" required>
-            <option value="" data-en="Choose a rating" data-mr="गुण निवडा">रेटिंग चुनें</option>
-            <option value="5">5 / 5</option>
-            <option value="4">4 / 5</option>
-            <option value="3">3 / 5</option>
-            <option value="2">2 / 5</option>
-            <option value="1">1 / 5</option>
-          </select>
-          <label for="feedback-comment" data-en="What did you like or what could we improve?" data-mr="काय आवडले किंवा काय सुधारता येईल?">क्या अच्छा लगा या क्या सुधार सकते हैं?</label>
-          <textarea id="feedback-comment" name="comment" rows="4" maxlength="500"></textarea>
-          <p data-en="WhatsApp will open with your feedback. Tap Send there to share it with the wedding contact." data-mr="तुमचा अभिप्राय WhatsApp मध्ये उघडेल. विवाह संपर्काला पाठवण्यासाठी तिथे पाठवा दाबा.">आपकी राय WhatsApp में खुलेगी। विवाह संपर्क को भेजने के लिए वहाँ Send दबाएँ।</p>
-          <button class="action" type="submit" data-en="Continue to WhatsApp" data-mr="WhatsApp उघडा">WhatsApp खोलें</button>
-        </form>
+        <iframe id="wedding-feedback" title="Wedding invitation feedback" loading="lazy"
+          src="https://docs.google.com/forms/d/e/1FAIpQLSeutCu0EPBtKCH2LMWnOBJjfCXI-NkIfDbLa-9AvYJmqP9gfg/viewform?embedded=true"></iframe>
       </details>
     </section>
   </main>

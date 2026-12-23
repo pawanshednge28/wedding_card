@@ -350,29 +350,3 @@ addEventListener('resize', scheduleProgress);
 addEventListener('load', scheduleProgress, { once: true });
 get('entrance').addEventListener('close', scheduleProgress, { once: true });
 scheduleProgress();
-
-const feedbackForm = get('wedding-feedback');
-feedbackForm.closest('details').addEventListener('toggle', () => {
-  const nameInput = get('feedback-name');
-  if (!nameInput.value && guest) nameInput.value = language === 'en' ? guest.name : guest.deva || guest.name;
-});
-
-feedbackForm.addEventListener('submit', event => {
-  event.preventDefault();
-  const nameInput = get('feedback-name');
-  const name = nameInput.value.trim();
-  if (!name) {
-    nameInput.value = '';
-    nameInput.reportValidity();
-    return;
-  }
-
-  const rating = get('feedback-rating').value;
-  const comment = get('feedback-comment').value.trim();
-  const lines = ['Wedding invitation feedback', 'Guest: ' + name, 'Rating: ' + rating + '/5'];
-  if (comment) lines.push('Feedback: ' + comment);
-
-  const url = new URL(wishes.href);
-  url.searchParams.set('text', lines.join('\n'));
-  window.open(url.href, '_blank', 'noopener,noreferrer');
-});
